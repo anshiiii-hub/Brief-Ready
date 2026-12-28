@@ -55,3 +55,16 @@ for(const scenario of ["Groq only","Gemini quota","critic outage","both unavaila
   }
  });
 }
+
+test("Groq respects a short retry delay once and stops on repeated throttling", async t=>{
+ const previous={...process.env};
+ t.after(()=>{process.env=previous;});
+ delete process.env.GEMINI_API_KEY;
+ process.env.GROQ_API_KEY="mock-only";
+ const calls=t.mock.method(globalThis,"fetch",async()=>new Response("",{
+  status:429,headers:{"retry-after":"0.001"}
+ }));
+ const review=await aiReview(examples[0].request);
+ assert.equal(calls.mock.callCount(),2);
+ assert.equal(review.mode,"local");
+});
