@@ -1,0 +1,2 @@
+const buckets=new Map<string,{count:number;until:number}>();
+export function allow(key:string,limit=12,windowMs=60000){const now=Date.now();if(buckets.size>1000){for(const [k,v] of buckets)if(v.until<now)buckets.delete(k);if(buckets.size>2000)buckets.clear();}const bucket=buckets.get(key);if(!bucket||bucket.until<=now){buckets.set(key,{count:1,until:now+windowMs});return true;}if(bucket.count>=limit)return false;bucket.count++;return true;}
