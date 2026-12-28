@@ -1,12 +1,21 @@
-# 90–120 second judge demo
+# A two-minute BriefReady walkthrough
 
-Open the public project without logging in. The bakery sample is ready by default.
+## 0–20 seconds · Show the cost of one vague sentence
 
-1. Review the request. Explain the difference between confirmed facts, ambiguous words and missing decisions.
-2. Open the ordering requirement evidence: “People should be able to order cakes.” The exact quote alone does not say whether payment or checkout is needed.
-3. Open Scope Fork. Compare WhatsApp/manual ordering with full checkout. Explain scope implications without invented prices. Select A to show it is only proposed, then record a sample reply A and show the separately recorded decision.
-4. Open Decision Gate. Copy the P1/P2/P3 message; no message is sent automatically.
-5. Open Draft Brief. Tick one deliverable, edit the document, then copy or download it.
-6. Finish with an unseen request and demonstrate live local analysis. Select Gemini only if a real key is configured, and explain the labelled fallback if the provider fails.
+Open [BriefReady](https://briefready-25th-hour.onrender.com). The bakery request says “People should be able to order cakes.” Switch the preview from A to B. Point out how a simple WhatsApp enquiry becomes checkout, payments and order management. The preview runs locally and makes no commitment.
 
-Pitch: “BriefReady doesn’t simply write a brief. It separates what the client said from the assumptions that can become expensive.”
+## 20–40 seconds · Show evidence
+
+Choose Open full review. Inspect the order quote and the original highlight. Open Scope Fork to compare inclusions and dependencies. Selecting an option only proposes it.
+
+## 40–85 seconds · Let the client decide
+
+Enable Keep on refresh in this tab. Choose Client Q&A, then Preview form. Simulate the client choosing checkout and entering “Launch by 15 May, fixed.” Copy answers and return to the original tab. Paste into Returned answers, click Check answers and tick both responses. Record selected. Explain that the reviewer must verify the sender independently. The form does not authenticate or approve a contract.
+
+## 85–105 seconds · Show what changed
+
+Open Decision Gate. The date has moved from the unanswered list to recorded replies. Open Draft brief to see the selected option and date, edit the text and download Markdown.
+
+## 105–120 seconds · Invite an unseen brief
+
+Try a new, non-confidential request. Choose AI before reviewing. Show the actual provider and evidence count. If a provider is unavailable, explain the fallback shown. Avoid promising a fixed response time or model accuracy.

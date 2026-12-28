@@ -1,0 +1,48 @@
+"""Verify both sides of a client handoff using separate browsers' storage."""
+from playwright.sync_api import sync_playwright, expect
+import os, re
+base = os.environ.get("BRIEFREADY_URL","http://127.0.0.1:3110")
+with sync_playwright() as api:
+    browser=api.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
+    studio=browser.new_page(viewport={"width":1440,"height":1000},permissions=["clipboard-read","clipboard-write"])
+    errors=[]
+    studio.on("pageerror",lambda e:errors.append(str(e)))
+    studio.goto(base,wait_until="networkidle",timeout=90000)
+    studio.locator(".routes button").last.click()
+    expect(studio.locator(".impact")).to_contain_text("Shopping cart")
+    studio.get_by_role("button",name="Open full review").click()
+    studio.get_by_label("Keep on refresh in this tab").check()
+    studio.get_by_role("button",name="Client Q&A").click()
+    link=studio.get_by_text("Preview form").get_attribute("href")
+    assert link.startswith(base+"/reply#")
+    client=browser.new_page(viewport={"width":375,"height":812},permissions=["clipboard-read","clipboard-write"])
+    client.on("pageerror",lambda e:errors.append(str(e)))
+    client.goto(link,wait_until="networkidle")
+    client.get_by_role("button",name="B · Full online checkout").click(timeout=5000)
+    client.locator(".ask textarea").first.fill("Launch by 15 May, fixed.")
+    assert client.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    client.get_by_role("button",name="Copy answers").click()
+    expect(client.get_by_role("status")).to_contain_text("Copied")
+    response=client.evaluate("navigator.clipboard.readText()")
+    client.close()
+    studio.reload(wait_until="networkidle")
+    studio.get_by_role("button",name="Client Q&A").click()
+    studio.get_by_label("Returned answers").fill(response)
+    studio.get_by_text("Check answers",exact=True).click()
+    expect(studio.get_by_text("Record selected (0)")).to_be_disabled()
+    for box in studio.locator(".accept input").all():
+        box.check()
+    studio.get_by_text("Record selected (2)").click(timeout=5000)
+    expect(studio.locator(".answer-log")).to_contain_text("Launch by 15 May")
+    studio.get_by_role("button",name="Draft brief").first.click()
+    draft=studio.get_by_label("Editable project brief").input_value()
+    assert "confirmed — option B" in draft and "Reply: Launch by 15 May" in draft
+    studio.locator(".tabs button").nth(2).click()
+    studio.get_by_role("button",name="Reopen question").click()
+    expect(studio.get_by_label("Editable client message")).to_have_value(re.compile(".*exact calendar date.*",re.S))
+    studio.get_by_label("Keep on refresh in this tab").uncheck()
+    studio.reload(wait_until="networkidle")
+    expect(studio.get_by_role("button",name="Open full review")).to_be_visible()
+    assert not errors, errors
+    browser.close()
+    print("PASS: instant comparison, 375px client link, reviewed import, draft export and reopening")

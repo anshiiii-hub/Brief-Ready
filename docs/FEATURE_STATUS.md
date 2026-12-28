@@ -12,3 +12,5 @@
 | Browser/mobile functionality | Smoke-tested on Chromium |
 | Live edit-drift, contradiction detector, specialised noun-drift critic | Planned Round 3 |
 | Public deployment, repository and official submission | Public app and integration branch verified. Official submission pending. |
+
+Live preview, linked questionnaire, manual reply review and opt-in tab storage passed the two-browser-context walkthrough.

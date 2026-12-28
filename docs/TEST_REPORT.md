@@ -4,7 +4,7 @@ Updated 28 December 2026. Results below are from checks run against the integrat
 
 | Check | Result |
 |---|---|
-| Node test runner | 32 passed, 0 failed |
+| Node test runner | 36 passed, 0 failed |
 | Strict TypeScript check | Passed |
 | Next.js production build with webpack | Passed for the full application |
 | Manual local UI check | Review, evidence ledger, Scope Fork, Decision Gate, draft and clipboard copy worked on the local product |
@@ -13,6 +13,8 @@ Updated 28 December 2026. Results below are from checks run against the integrat
 | Public deployment and incognito check | Both public links returned HTTP 200 in fresh Chromium contexts. The no-key deployment returned labelled local results before configuration. |
 
 Automated coverage includes API input validation, exact quotation offsets, missing or unsupported evidence, modality and negation, tentative features, budget and dates, instruction-like input, client replies, brief composition, and mocked Gemini extraction, critic and outage cases. Groq-only operation, quota failover, critic failover and dual outage are also covered. Unit tests simulate provider calls. Run tests/live-ai.py separately with BRIEFREADY_URL set to the deployment. The live smoke test consumes quota and checks the workflow, not statistical accuracy.
+
+The separate tests/client-flow.py walkthrough verifies scope comparison, a 375px client form, tab refresh, reviewed reply import, draft inclusion, reopening and clearing the saved review.
 
 Repeat application checks from the repository root:
 
