@@ -41,6 +41,8 @@ with sync_playwright() as p:
     value=editor.input_value()
     assert "[x]" in value
     editor.fill(value+"\nClient-specific edited note.")
+    page.locator(".deliverables input").first.uncheck()
+    assert "[x]" not in editor.input_value() and "Client-specific edited note" in editor.input_value()
     page.get_by_role("button",name="Copy complete brief").click()
     expect(page.get_by_role("status").filter(has_text="Complete brief copied")).to_be_visible()
     assert "Client-specific edited note" in page.evaluate("navigator.clipboard.readText()")
