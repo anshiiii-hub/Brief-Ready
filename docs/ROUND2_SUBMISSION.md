@@ -30,6 +30,6 @@ The core Forensic, Scope Fork and Decision Gate design remains intact. Added a c
 
 See ROUND3_ROADMAP.md: live edit-drift guard; cross-quote tension detector; specialised adversarial noun-drift critic and benchmark.
 
-## AI disclosure and limitations
+## Verification and limitations
 
-The source was generated and refined with ChatGPT coding assistance; optional product-side providers are Google Gemini and Groq. Local mode is rule-driven and English-centric; model outputs remain advisory. Both public links were checked in a fresh Chromium session. Both AI providers passed live checks. Quotas can limit availability.
+BriefReady uses Google Gemini for optional analysis and Groq as a backup. Local mode is rule-driven and English-centric; model outputs remain advisory. Both public links were checked in a fresh Chromium session. Both AI providers passed live checks. Quotas can limit availability.
