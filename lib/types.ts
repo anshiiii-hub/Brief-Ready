@@ -18,6 +18,6 @@ export type Extraction=z.infer<typeof extractionSchema>;
 export type Evidence={quote:string;start:number;end:number;source:"request"|"reply"};
 export type Entry={id:string;title:string;kind:Candidate["kind"]|"missing";category:string;reason:string;question?:string;priority?:Priority;evidence?:Evidence;verification:"quoted"|"semantic"|"review"|"missing"|"edited"|"client-reply"};
 export type Fork=ForkInput & {id:string;evidence:Evidence;relatedIds:string[]};
-export type Review={title:string;request:string;entries:Entry[];forks:Fork[];mode:"local"|"ai";notice?:string;checks:{exact:number;semantic:number;downgraded:number};createdAt:string};
+export type Review={provider?:string;title:string;request:string;entries:Entry[];forks:Fork[];mode:"local"|"ai";notice?:string;checks:{exact:number;semantic:number;downgraded:number};createdAt:string};
 export type Resolution={forkId:string;option:number|null;reply:string;status:"proposed"|"recorded"|"confirmed";note:string};
 export const resolveSchema=z.object({forkId:z.string().max(100),option:optionSchema,reply:z.string().trim().min(1).max(2000),index:z.number().int().min(0).max(2),mode:z.enum(["local","ai"]).default("local")});

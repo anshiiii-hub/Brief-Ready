@@ -17,16 +17,18 @@ npm run dev
 
 Open http://localhost:3000. Local rules-based review works without an account or API key. Paste a client request or choose a sample, then select **Review brief**.
 
-## Optional Gemini mode
+## Optional AI mode
 
 Copy `.env.example` to `.env.local` and set server-side values:
 
 ```dotenv
 GEMINI_API_KEY=your_actual_key
 GEMINI_MODEL=gemini-3.5-flash-lite
+GROQ_API_KEY=
+GROQ_MODEL=llama-3.3-70b-versatile
 ```
 
-Restart the app and select **Gemini** before reviewing. Provider failures are labelled and fall back to a real local review. Never commit `.env.local` or API keys.
+Configure either provider or both, restart the app and select **AI**. Gemini runs first when configured. On a quota or network error, Groq can receive the request for extraction or verification. If extraction fails, the app uses local rules. If verification fails, claims require human review. Never commit `.env.local` or API keys.
 
 ## Product workflow
 
@@ -47,10 +49,10 @@ npm run typecheck
 npm run build
 ```
 
-The test suite covers API validation, local analysis, evidence handling, unsupported claims, tentative wording, client replies, and mocked Gemini outcomes. The browser smoke script is `tests/browser-smoke.py`; it requires Python Playwright, Chromium and a running production server.
+The test suite covers API validation, local analysis, evidence handling, unsupported claims, tentative wording, client replies, and mocked Gemini and Groq outcomes. The browser smoke script is `tests/browser-smoke.py`; it requires Python Playwright, Chromium and a running production server.
 
 ## Limitations
 
-Local analysis uses English-centric rules and is not a substitute for professional judgement or a client agreement. Gemini has not been verified with a live API key in this environment. Drafts are in-session only; there are no accounts or permanent client records. The integration branch deploys automatically to Render.
+Local analysis uses English-centric rules and is not a substitute for professional judgement or a client agreement. Neither Gemini nor Groq has been verified with a live API key in this environment. Drafts are in-session only; there are no accounts or permanent client records. The integration branch deploys automatically to Render.
 
 See `docs/ARCHITECTURE.md`, `docs/TEST_REPORT.md` and `docs/ROUND3_ROADMAP.md` for implementation details, current verification, and planned work.

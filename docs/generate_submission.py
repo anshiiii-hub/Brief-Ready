@@ -67,28 +67,28 @@ for xx,yy,title,body in [(38,y,"01  Forensic","Confirmed, unclear, missing, excl
  item(xx,yy,title,body,250)
 footer(2)
 # Page 3: architecture and verification
-section(3,"Implementation","A small, auditable system","Next.js App Router + React + TypeScript + Tailwind CSS + Zod. Optional Gemini API; no database or authentication.")
+section(3,"Implementation","A small, auditable system","Next.js App Router + React + TypeScript + Tailwind CSS + Zod. Optional Gemini and Groq APIs. No sign-in required.")
 Y=182
-for x,w,label,body in [(38,155,"REQUEST","Original client text"),(220,155,"API / ZOD","Input + schema checks"),(402,155,"EXTRACTION","Local rules or Gemini")]:
+for x,w,label,body in [(38,155,"REQUEST","Original client text"),(220,155,"API / ZOD","Input + schema checks"),(402,155,"EXTRACTION","Local rules or AI")]:
  rect(x,Y,w,55,"#ffffff",line,5);text(x+10,Y+10,label,10,green,"Helvetica-Bold");para(x+10,Y+28,body,w-20,10,ink)
 text(198,Y+17,">",15,green,"Helvetica-Bold");text(380,Y+17,">",15,green,"Helvetica-Bold")
 for x,w,label,body in [(38,155,"EXACT QUOTE","Server locates evidence"),(220,155,"SEMANTIC CRITIC","AI mode only; downgrade"),(402,155,"WORKSPACE","Ledger + editable draft")]:
  rect(x,Y+77,w,55,"#ffffff",line,5);text(x+10,Y+87,label,10,green,"Helvetica-Bold");para(x+10,Y+105,body,w-20,10,ink)
 text(198,Y+94,">",15,green,"Helvetica-Bold");text(380,Y+94,">",15,green,"Helvetica-Bold")
-para(38,Y+148,"<b>Verification rule:</b> exact quotations are validated against the original text. Gemini claims also require an independent semantic verdict. Unsupported claims are downgraded. If Gemini fails, the app labels and performs a real local audit.",519,10,muted)
-card(38,380,164,103,"AUTOMATED TESTS","27 / 27","Engine and API tests passed.")
+para(38,Y+148,"<b>Verification rule:</b> exact quotations are validated against the original text. AI claims also require an independent semantic verdict. Unsupported claims are downgraded. Groq can take over on Gemini quota errors. Local review remains available.",519,10,muted)
+card(38,380,164,103,"AUTOMATED TESTS","31 / 31","Engine and API tests passed.")
 card(216,380,164,103,"PRODUCTION BUILD","PASS","Strict TypeScript and build.")
 card(394,380,163,103,"BROWSER SMOKE","PASS","Desktop + mobile.")
 text(38,505,"Verified in the build environment",14,ink,"Helvetica-Bold")
 para(38,526,"Exact offsets, unsupported claims, missing verdicts, negative and tentative statements, date and budget handling, instruction-like input, mocked provider failures, reply recording, custom input, source highlighting, editing, clipboard, Markdown, PDF print and mobile overflow.",519,11,muted)
 rect(38,610,519,110,"#ffffff",line,6);text(50,624,"WHAT REMAINS TO VERIFY",10,green,"Helvetica-Bold")
-live="Live Gemini: verified with a live extraction and evidence check." if args.live_gemini_verified else "Live Gemini with a real API key: not tested in this build environment."
+live="Live Gemini: verified with a live extraction and evidence check." if args.live_gemini_verified else "Gemini and Groq have only been tested with simulated responses."
 para(50,646,escape(live)+"<br/>Public links are listed on page 4. The local engine is English-centric, and exact quotes/model checks are advisory, not proof.",495,11,muted)
 footer(3)
 # Page 4: changes and roadmap
 section(4,"Submission & roadmap","What changed since Round 1","Core Round 1 commitments retained: Forensic, Scope Fork, Decision Gate and human-controlled brief editing.")
 text(38,180,"ROUND 2 IMPLEMENTATION CHANGES",10,green,"Helvetica-Bold")
-para(38,198,"Added no-key local auditing, explicit opt-in Gemini mode, transparent fallback, exact evidence offsets, conservative reply handling, in-session editing and export. Scope selection alone is never approval. Free-text replies remain pending review. Drafts stay in browser memory until a refresh or reset.",519,11,muted)
+para(38,198,"Added no-key local auditing, explicit opt-in AI mode, transparent fallback, exact evidence offsets, conservative reply handling, in-session editing and export. Scope selection alone is never approval. Free-text replies remain pending review. Drafts stay in browser memory until a refresh or reset.",519,11,muted)
 text(38,280,"THREE ROUND 3 IMPROVEMENTS",10,green,"Helvetica-Bold")
 for k,(title,body) in enumerate([("Live edit-drift guard","Check edited obligations against source evidence, detect unsupported scope changes and keep an edit history."),("Cross-quote tension detector","Identify conflicting requirements across messages and show both quotations with a targeted resolution question."),("Adversarial noun-drift critic","Detect invented technologies, entities or features; build a 20+ adversarial-case model evaluation and reviewer report.")]):
  y=302+k*78;rect(38,y,519,68,"#ffffff",line,6);text(50,y+11,str(k+1).zfill(2),16,green,"Helvetica-Bold");text(84,y+10,title,13,ink,"Helvetica-Bold");para(84,y+29,body,455,10,muted)
@@ -97,7 +97,7 @@ for yy,label,url in [(570,"Public working application",args.project_url),(618,"P
  rect(38,yy,519,41,"#ffffff",line,5);text(48,yy+6,label,9,muted,"Helvetica-Bold");para(48,yy+19,escape(url),495,10,green)
  if url.startswith("https://"): c.linkURL(url,(38,H-yy-41,557,H-yy),relative=0)
 text(38,674,"DISCLOSURE & LIMITATIONS",10,green,"Helvetica-Bold")
-para(38,692,"ChatGPT coding assistance was used to develop the implementation. Gemini is the optional in-product model. No user-study, accuracy or latency statistics are claimed. Codex assisted with integration, regression fixes, testing and deployment.",519,10,muted)
+para(38,692,"ChatGPT coding assistance was used to develop the implementation. Gemini and Groq are optional AI providers. No user-study, accuracy or latency statistics are claimed. Codex assisted with integration, regression fixes, testing and deployment.",519,10,muted)
 para(38,755,"Team delivery target   /   30 December 2026, 8 PM IST",519,10,ink,font="Helvetica-Bold")
 footer(4)
 c.save()
