@@ -1,1 +1,52 @@
-# Brief-Ready
+# BriefReady
+
+**Clarity before commitment.** BriefReady helps freelancers and small agencies turn unclear client requests into an evidence-backed scope review and an editable draft brief.
+
+## Run locally
+
+Requirements: Node.js 20.9+ and npm.
+
+```bash
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000. Local rules-based review works without an account or API key. Paste a client request or choose a sample, then select **Review brief**.
+
+## Optional Gemini mode
+
+Copy `.env.example` to `.env.local` and set server-side values:
+
+```dotenv
+GEMINI_API_KEY=your_actual_key
+GEMINI_MODEL=gemini-2.5-flash
+```
+
+Restart the app and select **Gemini** before reviewing. Provider failures are labelled and fall back to a real local review. Never commit `.env.local` or API keys.
+
+## Product workflow
+
+- **Forensic ledger:** confirmed, unclear, missing, excluded and tentative items with source quotations and evidence checks.
+- **Scope Fork:** concrete options, dependencies and exclusions for consequential ambiguity. Choosing an option does not record client approval.
+- **Decision Gate:** prioritised P1, P2 and P3 questions and an editable message the user can copy.
+- **Project brief:** editable Markdown, deliverables checklist, clipboard copy, Markdown download and print-to-PDF.
+
+## Architecture
+
+The request passes through input validation, structured extraction, exact quotation validation, conservative semantic checks, scope alternatives and brief composition. API routes and the analysis engine live in `app/api/` and `lib/`; the interactive workspace is in `components/workspace.tsx`.
+
+## Checks
+
+```bash
+npm test
+npm run typecheck
+npm run build
+```
+
+The test suite covers API validation, local analysis, evidence handling, unsupported claims, tentative wording, client replies, and mocked Gemini outcomes. The browser smoke script is `tests/browser-smoke.py`; it requires Python Playwright, Chromium and a running production server.
+
+## Limitations
+
+Local analysis uses English-centric rules and is not a substitute for professional judgement or a client agreement. Gemini has not been verified with a live API key in this environment. Drafts are in-session only; there are no accounts or permanent client records. A public deployment is still pending.
+
+See `docs/ARCHITECTURE.md`, `docs/TEST_REPORT.md` and `docs/ROUND3_ROADMAP.md` for implementation details, current verification, and planned work.
