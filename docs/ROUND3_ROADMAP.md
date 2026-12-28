@@ -4,4 +4,4 @@
 
 2. **Cross-quote tension detector.** Find incompatible quotes across messages and reply history; surface both source passages, conflict category and a targeted resolution question. Keep contradictory decisions unresolved until addressed.
 
-3. **Adversarial noun-drift critic and evaluation.** Add a specialised critic for invented technologies, entities and features, plus modality drift. Build a benchmark with at least 20 adversarial evidence and contradiction cases and publish a transparent reviewer report. The current 24 automated tests are not a model benchmark; no accuracy claims are made.
+3. **Adversarial noun-drift critic and evaluation.** Add a specialised critic for invented technologies, entities and features, plus modality drift. Build a benchmark with at least 20 adversarial evidence and contradiction cases and publish a transparent reviewer report. The current 27 automated tests are not a model benchmark; no accuracy claims are made.

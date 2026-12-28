@@ -1,5 +1,9 @@
 # BriefReady
 
+[Try BriefReady](https://briefready-25th-hour.onrender.com) · [Submission PDF](docs/BriefReady_Round2_Submission.pdf) · [Deployment guide](docs/DEPLOYMENT.md) · [Release notes](docs/RELEASE_NOTES.md)
+
+Use the `integration/round2` branch for this candidate.
+
 **Clarity before commitment.** BriefReady helps freelancers and small agencies turn unclear client requests into an evidence-backed scope review and an editable draft brief.
 
 ## Run locally
@@ -19,7 +23,7 @@ Copy `.env.example` to `.env.local` and set server-side values:
 
 ```dotenv
 GEMINI_API_KEY=your_actual_key
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 Restart the app and select **Gemini** before reviewing. Provider failures are labelled and fall back to a real local review. Never commit `.env.local` or API keys.
@@ -47,6 +51,6 @@ The test suite covers API validation, local analysis, evidence handling, unsuppo
 
 ## Limitations
 
-Local analysis uses English-centric rules and is not a substitute for professional judgement or a client agreement. Gemini has not been verified with a live API key in this environment. Drafts are in-session only; there are no accounts or permanent client records. A public deployment is still pending.
+Local analysis uses English-centric rules and is not a substitute for professional judgement or a client agreement. Gemini has not been verified with a live API key in this environment. Drafts are in-session only; there are no accounts or permanent client records. The integration branch deploys automatically to Render.
 
 See `docs/ARCHITECTURE.md`, `docs/TEST_REPORT.md` and `docs/ROUND3_ROADMAP.md` for implementation details, current verification, and planned work.
