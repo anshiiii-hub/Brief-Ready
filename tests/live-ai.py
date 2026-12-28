@@ -38,7 +38,7 @@ with sync_playwright() as pw:
             assert source.encode("utf-16-le")[start*2:end*2].decode("utf-16-le") == evidence["quote"]
     expect(page.locator(".mode-strip")).to_contain_text(provider)
     page.locator(".quote-pill").first.click()
-    expect(page.locator(".source-quote mark")).to_be_visible()
+    expect(page.locator("#source-proof .source-quote mark")).to_be_visible()
     page.get_by_role("button", name="Draft brief").first.click()
     assert source in page.get_by_label("Editable project brief").input_value()
     editor = page.get_by_label("Editable project brief")
