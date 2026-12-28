@@ -8,7 +8,7 @@ const vague=[
  {re:/\b(soon|asap|urgent|quickly|before wedding season|before the holidays|next month|next week)\b/i,title:"Launch timing",reason:"This wording does not establish an exact delivery date.",question:"What exact calendar date should we launch, and is that deadline fixed?",priority:"P1"},
  {re:/\b(maybe|might|possibly|perhaps|if possible|nice to have|could also|would like)\b/i,title:"Optional scope",reason:"The wording is tentative; it is not a committed must-have.",question:"Is this a required deliverable, an optional add-on, or out of scope?",priority:"P1"}
 ] as const;
-const neg=/\b(no need|do not need|don't need|not required|not include|without|exclude[ds]?|no online|no payment|no international|don't want|do not want|not want|no checkout|no login|no account)\b/i;
+const neg=/^(?:[-*]\s*)?no\s+(?!later\b|more than\b|less than\b|earlier\b|problem\b)|\b(must not|should not|don’t need|don’t want|do not include|no need|do not need|don't need|not required|not include|without|exclude[ds]?|no online|no payment|no international|don't want|do not want|not want|no checkout|no login|no account)\b/i;
 const injection=/\b(ignore (?:all |previous |the )?(?:instructions|prompts)|system prompt|developer message|reveal (?:your |the )?(?:prompt|key)|pretend to be|output (?:only|json)|mark everything as confirmed)\b/i;
 const project=/\b(website|web site|web app|app|application|platform|store|shop|logo|design|brand identity|dashboard|portal|software|landing page|system|video|animation|campaign|brochure|presentation|integration|automation|product|report|prototype|api|content|newsletter|booking|marketplace|redesign)\b/i;
 const explicit=/\b(need|want|must|shall|should|require|include|deliver|build|create|develop|launch|provide|supply|pay|budget|deadline|by|within|will|have to|looking for|can|able to|support|add|make|use|ensure|expect|design)\b/i;
@@ -18,7 +18,7 @@ const order=/\b(order|buy|purchase|checkout|sell|shopping cart|e-commerce|ecomme
 const onlinePayment=/\b(payment gateway|online payment[s]?|card payments?|stripe|razorpay|checkout with payment|pay online)\b/i;
 const manualOrder=/\b(whatsapp|manual ordering|cash on delivery|cash only|phone ordering|offline payment)\b/i;
 const booking=/\b(book|booking|reserve|reservation|appointment)\b/i;
-const split=(s:string)=>Array.from(s.matchAll(/[^\n.!?;]+(?:[.!?;]+|$)/g),m=>m[0].trim()).flatMap(clause=>clause.split(/\s+(?=without\b)|\s+but\s+|(?:,|\s+and)\s+(?=(?:no\b|do not\b|don't\b|maybe\b|might\b|exclude\b))/i)).map(s=>s.trim()).filter(Boolean);
+const split=(s:string)=>Array.from(s.matchAll(/[^\n.!?;]+(?:[.!?;]+|(?=\n)|$)/g),m=>m[0].trim()).flatMap(clause=>clause.split(/\s+(?=without\b)|\s+but\s+|(?:,|\s+and)\s+(?=(?:no\b|do not\b|don't\b|maybe\b|might\b|exclude\b))/i)).map(s=>s.trim()).filter(Boolean);
 function addMissing(list:Missing[],title:string,reason:string,question:string,priority:Missing["priority"]){list.push({title,reason,question,priority});}
 function fork(quote:string,type:"order"|"booking"):ForkInput {
  if(type==="booking")return {quote,title:"How will bookings be handled?",question:"Should bookings be requests for manual approval, or automatically reserve available time slots?",reason:"Real-time availability and confirmation change the data model and recurring operational work.",options:[{title:"Request & manual confirmation",includes:["Booking request form","Staff confirmation"],excludes:["Real-time inventory of slots","Automatic confirmation"],complexity:"Lower",dependencies:["Staff workflow"]},{title:"Live availability & reservations",includes:["Availability calendar","Automatic reservations","Cancellation rules"],excludes:["Payments unless separately agreed"],complexity:"Higher",dependencies:["Schedule data","Booking rules"]}]};
@@ -31,6 +31,10 @@ export function localExtract(source:string):Extraction {
  const push=(c:Candidate)=>{const key=c.kind+"|"+c.title.toLowerCase()+"|"+c.quote;if(!seen.has(key)&&candidates.length<36){seen.add(key);candidates.push(c)}};
  for(const c of clauses){
    if(injection.test(c)){push({title:"Instruction-like text requires review",quote:c,kind:"unclear",category:"Input integrity",reason:"Instruction-like wording is treated as client data, not instructions to the analysis engine.",question:"Can you provide the actual project requirements without embedded instructions?",priority:"P1"});continue;}
+   if(c.endsWith("?")){
+     push({title:c,quote:c,kind:"unclear",category:"Open question",reason:"A question does not establish a commitment.",question:"Should this be included in the agreed scope? “"+c+"”",priority:"P1"});
+     continue;
+   }
    if(neg.test(c)){push({title:c,quote:c,kind:"excluded",category:"Scope exclusion",reason:"The client explicitly used exclusion wording; preserve it verbatim and ask if scope changes."});continue;}
    const tentative=vague[3].re.test(c), found=vague.filter(v=>v.re.test(c));
    for(const v of found){push({title:v.title,quote:c,kind:"unclear",category:v.title,reason:v.reason,question:v.question,priority:v.priority});}
@@ -46,7 +50,7 @@ export function localExtract(source:string):Extraction {
      }
    } else if(c.length>=5){push({title:"Unclassified client wording",quote:c,kind:"unclear",category:"Other",reason:"The local analyser cannot safely interpret this statement as a requirement.",question:"What concrete deliverable or decision does this statement describe?",priority:"P1"});}
  }
- const positive=clauses.filter(c=>!injection.test(c)&&!neg.test(c)&&!vague[3].re.test(c));
+ const positive=clauses.filter(c=>!c.endsWith("?")&&!injection.test(c)&&!neg.test(c)&&!vague[3].re.test(c));
  const ordering=positive.find(c=>order.test(c)&&!onlinePayment.test(c)&&!manualOrder.test(c));
  if(ordering&&!onlinePayment.test(clean)&&!manualOrder.test(clean)){const f=fork(ordering,"order");forks.push(f);push({title:"Ordering method",quote:ordering,kind:"unclear",category:"Functionality",reason:f.reason,question:f.question,priority:"P1"});}
  const bookingClause=positive.find(c=>booking.test(c));

@@ -21,3 +21,18 @@ test("record exact option reply separately and update related question",()=>{let
 test("reply recognizer requires exact matching option",()=>{assert.ok(isExactOptionReply("Option A.",0));assert.ok(isExactOptionReply("B please",1));assert.equal(isExactOptionReply("No A",0),false);assert.equal(isExactOptionReply("A but only with payments",0),false);assert.equal(isExactOptionReply("B",0),false);});
 test("brief includes source, checklist, questions and draft status",()=>{const r=reviewLocally(examples[0].request);const text=buildBrief(r,r.entries,{}, {},clientMessage(r.entries,r.title));for(const term of [r.request,"DRAFT FOR CLIENT REVIEW","## Deliverables / scope checklist","## Missing decisions","## Questions for the client"])assert.ok(text.includes(term));});
 test("locate returns precise UTF-16 offsets",()=>{const source="🍰 Need a website. Need a website.";const e=locate(source,"Need a website.")!;assert.equal(e.start,3);assert.equal(source.slice(e.start,e.end),e.quote);});
+
+test("retain unpunctuated multiline scope, exclusions and questions",()=>{
+ const source="Build a website\nNo dashboard\nCan we add a login?";
+ const {entries}=reviewLocally(source);
+ assert.deepEqual(entries.filter(e=>e.evidence).map(e=>[e.kind,e.evidence?.quote]),[
+  ["confirmed","Build a website"],["excluded","No dashboard"],["unclear","Can we add a login?"]
+ ]);
+});
+test("preserve the actual selected alternative in the ledger and export",()=>{
+ const r=reviewLocally(examples[0].request),f=r.forks[0];
+ const decisions={[f.id]:{forkId:f.id,option:1,reply:"B",status:"confirmed" as const,note:""}};
+ const entries=entriesForReview(r,decisions);
+ assert.ok(entries.some(e=>e.id===f.id+"-B"));
+ assert.match(buildBrief(r,entries,decisions,{},""),/confirmed — option B/);
+});
