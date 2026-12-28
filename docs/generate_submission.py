@@ -63,7 +63,7 @@ h=img(assets/"02-forensic.jpg",38,183,519)
 text(38,183+h+7,"ACTUAL REVIEW SCREENSHOT  /  Local mode, bakery request",9,green,"Helvetica-Bold")
 y=183+h+29
 # compact four steps
-for xx,yy,title,body in [(38,y,"01  Forensic","Confirmed, unclear, missing, excluded and tentative items; exact quotes highlighted in the preserved source."),(306,y,"02  Scope Fork","Compare concrete alternatives, inclusions, exclusions and relative complexity. Record client replies separately."),(38,y+82,"03  Decision Gate","Prioritised questions for quotation, kickoff and sign-off; edit and copy a client message."),(306,y+82,"04  Editable brief","Checklist, editable Markdown, complete copy, download and browser PDF export.")]:
+for xx,yy,title,body in [(38,y,"01  Forensic","Confirmed, unclear, missing, excluded and tentative items; exact quotes highlighted in the preserved source."),(306,y,"02  Scope Fork","Compare concrete alternatives, inclusions, exclusions and relative complexity. Record client replies separately."),(38,y+82,"03  Decision Gate","Share a client questionnaire. Review returned answers and reopen unsettled questions."),(306,y+82,"04  Editable brief","Checklist, editable Markdown, complete copy, download and browser PDF export.")]:
  item(xx,yy,title,body,250)
 footer(2)
 # Page 3: architecture and verification
@@ -76,7 +76,7 @@ for x,w,label,body in [(38,155,"EXACT QUOTE","Server locates evidence"),(220,155
  rect(x,Y+77,w,55,"#ffffff",line,5);text(x+10,Y+87,label,10,green,"Helvetica-Bold");para(x+10,Y+105,body,w-20,10,ink)
 text(198,Y+94,">",15,green,"Helvetica-Bold");text(380,Y+94,">",15,green,"Helvetica-Bold")
 para(38,Y+148,"<b>Verification rule:</b> exact quotations are validated against the original text. AI claims also require an independent semantic verdict. Unsupported claims are downgraded. Groq can take over on Gemini quota errors. Local review remains available.",519,10,muted)
-card(38,380,164,103,"AUTOMATED TESTS","32 / 32","Engine and API tests passed.")
+card(38,380,164,103,"AUTOMATED TESTS","36 / 36","Engine and API tests passed.")
 card(216,380,164,103,"PRODUCTION BUILD","PASS","Strict TypeScript and build.")
 card(394,380,163,103,"BROWSER SMOKE","PASS","Desktop + mobile.")
 text(38,505,"Verified in the build environment",14,ink,"Helvetica-Bold")
@@ -88,7 +88,7 @@ footer(3)
 # Page 4: changes and roadmap
 section(4,"Submission & roadmap","What changed since Round 1","Core Round 1 commitments retained: Forensic, Scope Fork, Decision Gate and human-controlled brief editing.")
 text(38,180,"ROUND 2 IMPLEMENTATION CHANGES",10,green,"Helvetica-Bold")
-para(38,198,"Added no-key local auditing, explicit opt-in AI mode, transparent fallback, exact evidence offsets, conservative reply handling, in-session editing and export. Scope selection alone is never approval. Free-text replies remain pending review. Drafts stay in browser memory until a refresh or reset.",519,11,muted)
+para(38,198,"Added a live scope preview, opt-in AI and local fallback. Share open questions by link, then review returned answers before recording them. Anyone with the link can see its questions. Optional tab storage keeps a draft through refresh. Export before closing.",519,11,muted)
 text(38,280,"THREE ROUND 3 IMPROVEMENTS",10,green,"Helvetica-Bold")
 for k,(title,body) in enumerate([("Live edit-drift guard","Check edited obligations against source evidence, detect unsupported scope changes and keep an edit history."),("Cross-quote tension detector","Identify conflicting requirements across messages and show both quotations with a targeted resolution question."),("Adversarial noun-drift critic","Detect invented technologies, entities or features; build a 20+ adversarial-case model evaluation and reviewer report.")]):
  y=302+k*78;rect(38,y,519,68,"#ffffff",line,6);text(50,y+11,str(k+1).zfill(2),16,green,"Helvetica-Bold");text(84,y+10,title,13,ink,"Helvetica-Bold");para(84,y+29,body,455,10,muted)

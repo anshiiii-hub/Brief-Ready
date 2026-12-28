@@ -14,6 +14,8 @@ Freelancers and agencies receive informal project requests, then often guess at 
 
 ## Completed features
 
+A live local preview compares scope choices. Client Q&A shares open questions through a link, accepts matching replies for human review and preserves selected answers in the brief. Turn on tab storage to retain a review through refresh. Recipients can read all fields in the link. No client identity is authenticated.
+
 See FEATURE_STATUS.md and TEST_REPORT.md. The core request-to-draft workflow works locally without credentials. Gemini and Groq each completed a live review on Render.
 
 ## Technology and implementation

@@ -6,6 +6,12 @@ Choose **AI** before reviewing to try live extraction. Local mode is the default
 
 **Clarity before commitment.** BriefReady helps freelancers and small agencies turn unclear client requests into an evidence-backed scope review and an editable draft brief.
 
+## Try the client workflow
+
+Compare the bakery preview options, then open the full review. Select **Client Q&A** and preview the questionnaire. Anyone with its link can read the title, questions and option labels. Check for sensitive information first. A client copies plain-text replies back to you through your own channel. Paste the response, verify the sender and record only answers that resolve the issue. Reopen unanswered decisions as needed.
+
+Keep the original tab open. **Keep on refresh in this tab** opts into session storage for this review, including the request, answers and edits. Clear it with New review. Export before closing the tab. See the [two-minute demo](docs/DEMO_SCRIPT.md).
+
 ## Run locally
 
 Requirements: Node.js 20.9+ and npm.
