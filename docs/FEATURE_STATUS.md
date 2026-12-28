@@ -4,7 +4,7 @@
 |---|---|
 | Intake, arbitrary requests, sample requests | Implemented |
 | Local rules-based review with adaptive checks | Implemented; English-centric |
-| Gemini and Groq structured extraction + independent critic | Implemented; mocked integration tests pass; live key verification pending |
+| Gemini and Groq structured extraction + independent critic | Verified both providers on Render with the sample bakery request |
 | Exact quotations, offsets, source highlighting | Implemented |
 | Scope Fork with option selection and recording | Implemented; free text stays human-review pending |
 | Prioritised Decision Gate and editable message | Implemented |

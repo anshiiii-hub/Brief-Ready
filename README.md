@@ -2,7 +2,7 @@
 
 [Try BriefReady](https://briefready-25th-hour.onrender.com) · [Submission PDF](docs/BriefReady_Round2_Submission.pdf) · [Deployment guide](docs/DEPLOYMENT.md) · [Release notes](docs/RELEASE_NOTES.md)
 
-Use the `integration/round2` branch for this candidate.
+Choose **AI** before reviewing to try live extraction. Local mode is the default and keeps requests off third-party AI services.
 
 **Clarity before commitment.** BriefReady helps freelancers and small agencies turn unclear client requests into an evidence-backed scope review and an editable draft brief.
 

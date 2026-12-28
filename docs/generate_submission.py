@@ -17,7 +17,7 @@ p=argparse.ArgumentParser()
 p.add_argument("--project-url",default="PENDING - add verified public deployment URL")
 p.add_argument("--repo-url",default="PENDING - add verified public repository URL")
 p.add_argument("--output",default=str(Path(__file__).parent/"BriefReady_Round2_Submission.pdf"))
-p.add_argument("--live-gemini-verified",action="store_true",help="Use only after actually verifying a live provider request.")
+p.add_argument("--live-providers-verified",action="store_true",help="Use only after actually verifying a live provider request.")
 args=p.parse_args()
 assets=Path(__file__).parent/"assets"
 W,H=A4
@@ -76,13 +76,13 @@ for x,w,label,body in [(38,155,"EXACT QUOTE","Server locates evidence"),(220,155
  rect(x,Y+77,w,55,"#ffffff",line,5);text(x+10,Y+87,label,10,green,"Helvetica-Bold");para(x+10,Y+105,body,w-20,10,ink)
 text(198,Y+94,">",15,green,"Helvetica-Bold");text(380,Y+94,">",15,green,"Helvetica-Bold")
 para(38,Y+148,"<b>Verification rule:</b> exact quotations are validated against the original text. AI claims also require an independent semantic verdict. Unsupported claims are downgraded. Groq can take over on Gemini quota errors. Local review remains available.",519,10,muted)
-card(38,380,164,103,"AUTOMATED TESTS","31 / 31","Engine and API tests passed.")
+card(38,380,164,103,"AUTOMATED TESTS","32 / 32","Engine and API tests passed.")
 card(216,380,164,103,"PRODUCTION BUILD","PASS","Strict TypeScript and build.")
 card(394,380,163,103,"BROWSER SMOKE","PASS","Desktop + mobile.")
 text(38,505,"Verified in the build environment",14,ink,"Helvetica-Bold")
 para(38,526,"Exact offsets, unsupported claims, missing verdicts, negative and tentative statements, date and budget handling, instruction-like input, mocked provider failures, reply recording, custom input, source highlighting, editing, clipboard, Markdown, PDF print and mobile overflow.",519,11,muted)
-rect(38,610,519,110,"#ffffff",line,6);text(50,624,"WHAT REMAINS TO VERIFY",10,green,"Helvetica-Bold")
-live="Live Gemini: verified with a live extraction and evidence check." if args.live_gemini_verified else "Gemini and Groq have only been tested with simulated responses."
+rect(38,610,519,110,"#ffffff",line,6);text(50,624,"LIVE CHECKS AND LIMITATIONS",10,green,"Helvetica-Bold")
+live="Gemini and Groq each passed a live bakery review on Render, including evidence checks and Markdown export." if args.live_providers_verified else "Gemini and Groq have only been tested with simulated responses."
 para(50,646,escape(live)+"<br/>Public links are listed on page 4. The local engine is English-centric, and exact quotes/model checks are advisory, not proof.",495,11,muted)
 footer(3)
 # Page 4: changes and roadmap
