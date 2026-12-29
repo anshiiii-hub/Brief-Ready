@@ -17,7 +17,7 @@ const price=/[₹$€£]\s*\d|\b\d[\d,.]*\s*(?:INR|USD|rupees|dollars|k)\b/i;
 const order=/\b(order|buy|purchase|checkout|sell|shopping cart|e-commerce|ecommerce|online store)\b/i;
 const onlinePayment=/\b(payment gateway|online payment[s]?|card payments?|stripe|razorpay|checkout with payment|pay online)\b/i;
 const manualOrder=/\b(whatsapp|manual ordering|cash on delivery|cash only|phone ordering|offline payment)\b/i;
-const booking=/\b(book|booking|reserve|reservation|appointment)\b/i;
+const booking=/\b(book(?!\s+(?:cover|design|layout|illustration|editing|jacket|publishing|store|shop|club|series|launch)\b)|bookings?|reserve|reservation|appointment)\b/i;
 const split=(s:string)=>Array.from(s.matchAll(/[^\n.!?;]+(?:[.!?;]+|(?=\n)|$)/g),m=>m[0].trim()).flatMap(clause=>clause.split(/\s+(?=without\b)|\s+but\s+|(?:,|\s+and)\s+(?=(?:no\b|do not\b|don't\b|maybe\b|might\b|exclude\b))/i)).map(s=>s.trim()).filter(Boolean);
 function addMissing(list:Missing[],title:string,reason:string,question:string,priority:Missing["priority"]){list.push({title,reason,question,priority});}
 function fork(quote:string,type:"order"|"booking"):ForkInput {
@@ -33,6 +33,10 @@ export function localExtract(source:string):Extraction {
    if(injection.test(c)){push({title:"Instruction-like text requires review",quote:c,kind:"unclear",category:"Input integrity",reason:"Instruction-like wording is treated as client data, not instructions to the analysis engine.",question:"Can you provide the actual project requirements without embedded instructions?",priority:"P1"});continue;}
    if(c.endsWith("?")){
      push({title:c,quote:c,kind:"unclear",category:"Open question",reason:"A question does not establish a commitment.",question:"Should this be included in the agreed scope? “"+c+"”",priority:"P1"});
+     continue;
+   }
+   if(/^(?:project\s+)?(?:budget|deadline|launch date|timeline)\s*(?:is\s+|[:=-]\s*)?(?:tbd|tbc|unknown|undecided|not (?:set|fixed|decided|confirmed)|to be (?:determined|confirmed|decided))[.!;]*$/i.test(c)){
+     push({title:c,quote:c,kind:"unclear",category:"Pending decision",reason:"The client explicitly left this decision open."});
      continue;
    }
    if(neg.test(c)){push({title:c,quote:c,kind:"excluded",category:"Scope exclusion",reason:"The client explicitly used exclusion wording; preserve it verbatim and ask if scope changes."});continue;}
@@ -52,7 +56,8 @@ export function localExtract(source:string):Extraction {
  }
  const positive=clauses.filter(c=>!c.endsWith("?")&&!injection.test(c)&&!neg.test(c)&&!vague[3].re.test(c));
  const ordering=positive.find(c=>order.test(c)&&!onlinePayment.test(c)&&!manualOrder.test(c));
- if(ordering&&!onlinePayment.test(clean)&&!manualOrder.test(clean)){const f=fork(ordering,"order");forks.push(f);push({title:"Ordering method",quote:ordering,kind:"unclear",category:"Functionality",reason:f.reason,question:f.question,priority:"P1"});}
+ const excludesPayment=clauses.some(c=>neg.test(c)&&/\bpayments?\b/i.test(c)&&!/\b(?:cash|offline|international|recurring|in-person) payments?\b/i.test(c));
+ if(ordering&&!excludesPayment&&!onlinePayment.test(clean)&&!manualOrder.test(clean)){const f=fork(ordering,"order");forks.push(f);push({title:"Ordering method",quote:ordering,kind:"unclear",category:"Functionality",reason:f.reason,question:f.question,priority:"P1"});}
  const bookingClause=positive.find(c=>booking.test(c));
  if(bookingClause&&!/\b(manual confirmation|automatic confirmation|real-time availability|live availability)\b/i.test(clean)){const f=fork(bookingClause,"booking");forks.push(f);push({title:"Booking workflow",quote:bookingClause,kind:"unclear",category:"Functionality",reason:f.reason,question:f.question,priority:"P1"});}
  if(!price.test(clean))addMissing(missing,"Budget / quotation boundaries","No concrete budget is stated.","What is the approximate budget or approved quotation range?","P1");
