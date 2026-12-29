@@ -32,6 +32,22 @@ with sync_playwright() as p:
         guide.get_by_role("button", name="Open Scope options").click()
         expect(tutorial.locator("#tab-forks")).to_be_focused()
         tutorial.close()
+    for width in (375, 1440):
+        failure = browser.new_page(viewport={"width": width, "height": 844})
+        def mock_review(route):
+            if route.request.method == "GET":
+                route.fulfill(json={"aiAvailable": True})
+            else:
+                route.fulfill(status=503, json={"error": "Unavailable"})
+        failure.route("**/api/review", mock_review)
+        failure.goto(base, wait_until="networkidle")
+        failure.get_by_role("button", name="AI", exact=True).click()
+        retry = failure.get_by_role("button", name="Run AI review").first
+        retry.press("Enter")
+        expect(failure.get_by_text("Unavailable", exact=True)).to_be_visible()
+        expect(retry).to_be_focused()
+        expect(retry).to_be_in_viewport()
+        failure.close()
     page.goto(base,wait_until="networkidle")
     expect(page.get_by_role("heading",name="Clarity before commitment.")).to_be_visible()
     page.screenshot(path=str(screens/"01-intake.png"),full_page=True)

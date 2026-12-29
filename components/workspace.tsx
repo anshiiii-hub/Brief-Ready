@@ -77,6 +77,7 @@ export default function Workspace() {
   const [aiAvailable, setAiAvailable] = useState(false);
   const [review, setReview] = useState<Review | null>(null);
   const [loading, setLoading] = useState(false);
+  const retryButton = useRef<HTMLButtonElement>(null);
   const [error, setError] = useState("");
   const [tab, setTab] = useState<Tab>("review");
   const [filter, setFilter] = useState<"all" | Entry["kind"]>("all");
@@ -492,6 +493,11 @@ export default function Workspace() {
         }
       });
     } catch (e) {
+      // Disabling the launch button or removing Cancel can leave focus on the body.
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body)
+          retryButton.current?.focus();
+      });
       setError(
         controller.current?.signal.aborted
           ? "Review cancelled."
@@ -850,6 +856,7 @@ export default function Workspace() {
                 ? "primary analyze"
                 : "secondary analyze"
             }
+            ref={retryButton}
             onClick={analyze}
             disabled={loading || request.trim().length < 12}
           >
