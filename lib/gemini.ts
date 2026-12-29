@@ -75,7 +75,14 @@ async function groq(
   return parseJsonPayload(content);
 }
 
-async function gemini(prompt: string, signal: AbortSignal): Promise<unknown> {
+async function gemini(
+  prompt: string,
+  deadline: number,
+  retry = true,
+): Promise<unknown> {
+  const remaining = deadline - Date.now();
+  if (remaining <= 0) throw new Error("Deadline exceeded");
+  const signal = AbortSignal.timeout(Math.min(18000, remaining));
   const key = process.env.GEMINI_API_KEY?.trim();
   if (!key) throw new Error("Missing Gemini key");
   const response = await fetch(
@@ -99,6 +106,10 @@ async function gemini(prompt: string, signal: AbortSignal): Promise<unknown> {
   );
   if (!response.ok) {
     await response.body?.cancel();
+    if (response.status === 503 && retry && deadline - Date.now() > 9000) {
+      await new Promise((resolve) => setTimeout(resolve, 750));
+      return gemini(prompt, deadline, false);
+    }
     throw new Error("Gemini returned status " + response.status);
   }
   const data = await response.json();
@@ -130,10 +141,7 @@ export async function aiReview(
     if (remaining <= 0) throw new Error("Deadline exceeded");
     if (useGemini) {
       try {
-        const data = await gemini(
-          prompt,
-          AbortSignal.timeout(Math.min(14000, remaining)),
-        );
+        const data = await gemini(prompt, deadline);
         return { data, provider: "Gemini" };
       } catch {
         useGemini = false;
