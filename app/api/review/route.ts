@@ -24,7 +24,7 @@ export async function POST(req: Request) {
         { error: parsed.error.issues[0]?.message || "Invalid request." },
         { status: 400, headers: NO_STORE },
       );
-    const { request, mode } = parsed.data;
+    const { request, mode, provider } = parsed.data;
     const ip = clientIp(req);
     if (mode === "local" && !allow("local:" + ip, 60))
       return NextResponse.json(
@@ -40,7 +40,9 @@ export async function POST(req: Request) {
         { headers: NO_STORE },
       );
     return NextResponse.json(
-      mode === "ai" ? await aiReview(request) : reviewLocally(request),
+      mode === "ai"
+        ? await aiReview(request, provider)
+        : reviewLocally(request),
       { headers: NO_STORE },
     );
   } catch {

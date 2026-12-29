@@ -78,6 +78,8 @@ The test suite covers API validation, local analysis, evidence handling, unsuppo
 
 Run the opt-in live check with `BRIEFREADY_URL=https://briefready-25th-hour.onrender.com python3 tests/live-ai.py`. This sends the bakery example and consumes provider quota.
 
+To verify one provider independently, set `REVIEW_PROVIDER=gemini` or `REVIEW_PROVIDER=groq` for the same command. The browser test sends the optional `provider` field to the review API and checks the returned provider, evidence, semantic verdicts and edited download. This single request uses only the selected provider and falls back to local review if it fails. Ordinary requests use automatic routing.
+
 ## Limitations
 
 Local analysis uses English-centric rules and is not a substitute for professional judgement or a client agreement. Both providers have passed live API checks. Provider quotas and outages can still interrupt verification. Drafts are in-session only; there are no accounts or permanent client records. The integration branch deploys automatically to Render.
