@@ -12,6 +12,17 @@ Compare the bakery preview options, then open the full review. Select **Client Q
 
 Keep the original tab open. **Keep on refresh in this tab** opts into session storage for this review, including the request, answers and edits. Clear it with New review. Export before closing the tab. See the [two-minute demo](docs/DEMO_SCRIPT.md).
 
+## The 25th Hour
+
+| Team member | Responsibility | Merged pull requests |
+| --- | --- | --- |
+| [Dhruv Aggarwal](https://github.com/dhruvaggarwal2810) | Product direction, integration and release | [Release checks](https://github.com/anshiiii-hub/Brief-Ready/pull/9) · [Deployment](https://github.com/anshiiii-hub/Brief-Ready/pull/12) |
+| [Anshita Dawar](https://github.com/anshiiii-hub) | Extraction, evidence verification and evaluation | [Scope checks](https://github.com/anshiiii-hub/Brief-Ready/pull/8) · [Drafting desk and evaluation](https://github.com/anshiiii-hub/Brief-Ready/pull/13) |
+| [Mridul Khanna](https://github.com/mridulkhanna2006pixel) | Backend, API reliability and testing | [Review API](https://github.com/anshiiii-hub/Brief-Ready/pull/1) · [Hosted checks](https://github.com/anshiiii-hub/Brief-Ready/pull/7) |
+| [Aryan Gupta](https://github.com/gupta-aryan05) | Frontend, mobile navigation and interaction design | [Mobile review and draft protection](https://github.com/anshiiii-hub/Brief-Ready/pull/6) |
+
+The links show the pull requests opened by each account. Each pull request lists its commit authors separately.
+
 ## Run locally
 
 Requirements: Node.js 20.9+ and npm.
@@ -66,6 +77,8 @@ npm run build
 The test suite covers API validation, local analysis, evidence handling, unsupported claims, tentative wording, client replies, and mocked Gemini and Groq outcomes. The browser smoke script is `tests/browser-smoke.py`; it requires Python Playwright, Chromium and a running production server.
 
 Run the opt-in live check with `BRIEFREADY_URL=https://briefready-25th-hour.onrender.com python3 tests/live-ai.py`. This sends the bakery example and consumes provider quota.
+
+To verify one provider independently, set `REVIEW_PROVIDER=gemini` or `REVIEW_PROVIDER=groq` for the same command. The browser test sends the optional `provider` field to the review API and checks the returned provider, evidence, semantic verdicts and edited download. This single request uses only the selected provider and falls back to local review if it fails. Ordinary requests use automatic routing.
 
 ## Limitations
 

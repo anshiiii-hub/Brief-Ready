@@ -216,6 +216,8 @@ test("reject oversized UTF-8 bodies even without a content length", async () => 
 
 for (const scenario of [
   "Groq only",
+  "select Groq",
+  "select Gemini",
   "Gemini quota",
   "critic outage",
   "both unavailable",
@@ -272,20 +274,31 @@ for (const scenario of [
         });
       },
     );
-    const result = await aiReview(quote);
+    const provider =
+      scenario === "select Groq"
+        ? "groq"
+        : scenario === "select Gemini"
+          ? "gemini"
+          : undefined;
+    const input = request({ request: quote, mode: "ai", provider });
+    input.headers.set("x-real-ip", "provider-test-" + scenario);
+    const result = await (await reviewPost(input)).json();
     const primary = "generativelanguage.googleapis.com",
       backup = "api.groq.com";
     assert.deepEqual(
       calls,
-      scenario === "Groq only"
-        ? [backup, backup]
-        : scenario === "critic outage"
-          ? [primary, primary, backup]
-          : scenario === "both unavailable"
-            ? [primary, backup]
-            : [primary, backup, backup],
+      scenario === "select Gemini"
+        ? [primary]
+        : scenario === "Groq only" || scenario === "select Groq"
+          ? [backup, backup]
+          : scenario === "critic outage"
+            ? [primary, primary, backup]
+            : scenario === "both unavailable"
+              ? [primary, backup]
+              : [primary, backup, backup],
     );
-    if (scenario === "both unavailable") assert.equal(result.mode, "local");
+    if (scenario === "both unavailable" || scenario === "select Gemini")
+      assert.equal(result.mode, "local");
     else {
       assert.equal(
         result.provider,

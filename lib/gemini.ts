@@ -109,7 +109,10 @@ async function gemini(prompt: string, signal: AbortSignal): Promise<unknown> {
   if (!value) throw new Error("Gemini returned no content.");
   return parseJsonPayload(value);
 }
-export async function aiReview(request: string): Promise<Review> {
+export async function aiReview(
+  request: string,
+  provider?: "gemini" | "groq",
+): Promise<Review> {
   if (!hasKey())
     return reviewLocally(
       request,
@@ -118,7 +121,8 @@ export async function aiReview(request: string): Promise<Review> {
   // Keep failover scoped to this review and leave time for a local response.
   const deadline = Date.now() + 50000;
   const providers = new Set<string>();
-  let useGemini = Boolean(process.env.GEMINI_API_KEY?.trim());
+  let useGemini =
+    provider !== "groq" && Boolean(process.env.GEMINI_API_KEY?.trim());
   async function generate(
     prompt: string,
   ): Promise<{ data: unknown; provider: string }> {
@@ -135,7 +139,11 @@ export async function aiReview(request: string): Promise<Review> {
         useGemini = false;
       }
     }
-    if (!process.env.GROQ_API_KEY?.trim() || Date.now() >= deadline)
+    if (
+      provider === "gemini" ||
+      !process.env.GROQ_API_KEY?.trim() ||
+      Date.now() >= deadline
+    )
       throw new Error("No available provider");
     const data = await groq(prompt, deadline);
     return { data, provider: "Groq" };

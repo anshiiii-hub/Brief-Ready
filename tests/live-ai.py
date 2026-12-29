@@ -3,11 +3,27 @@ import os
 from playwright.sync_api import sync_playwright, expect
 
 base = os.environ["BRIEFREADY_URL"].rstrip("/")
-expected = os.getenv("EXPECTED_PROVIDER")
+requested = os.getenv("REVIEW_PROVIDER")
+if requested not in (None, "gemini", "groq"):
+    raise SystemExit("REVIEW_PROVIDER must be gemini or groq")
+expected = {"gemini": "Gemini", "groq": "Groq"}.get(requested, os.getenv("EXPECTED_PROVIDER"))
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     page = browser.new_page()
     page.goto(base, wait_until="networkidle", timeout=90000)
+    if page.title() == "Render - Application loading":
+        page.wait_for_function("document.title.includes('BriefReady')", timeout=90000)
+        page.wait_for_load_state("networkidle")
+
+    if requested:
+        def select_provider(route):
+            if route.request.method != "POST":
+                return route.continue_()
+            payload = route.request.post_data_json
+            route.continue_(post_data={**payload, "provider": requested})
+
+        page.route(base + "/api/review", select_provider)
+
     ai = page.get_by_role("button", name="AI", exact=True)
     expect(ai).to_be_visible()
     if ai.is_disabled():
