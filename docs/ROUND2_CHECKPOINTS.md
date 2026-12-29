@@ -2,14 +2,14 @@
 
 [Hosted runs](https://github.com/anshiiii-hub/Brief-Ready/actions/workflows/round2.yml) · [Live product](https://briefready-25th-hour.onrender.com)
 
-On 29 and 30 December 2026, each checkpoint checks the named branch on a GitHub-hosted runner. Times are in India Standard Time. GitHub may delay or skip scheduled runs. Manual dispatch checks all four branches.
+On 29 December 2026, each checkpoint checks the named branch on a GitHub-hosted runner. Times are in India Standard Time. GitHub may delay or skip scheduled runs. Manual dispatch checks all four branches.
 
 | Workstream | Branch | IST |
 |---|---|---|
-| Anshita · evidence | feat/evidence-evaluation | 09:00 and 15:00 |
-| Mridul · backend | feat/api-reliability | 09:30 and 15:30 |
-| Aryan · frontend | feat/mobile-review-navigation | 10:00 and 17:00 |
-| Dhruv · integration | release/round2-review | 11:30 and 18:30 |
+| Anshita · evidence | feat/evidence-evaluation | 16:20 |
+| Mridul · backend | feat/api-reliability | 16:40 |
+| Aryan · frontend | feat/mobile-review-navigation | 17:00 |
+| Dhruv · integration | release/round2-review | 18:30 |
 
 ## Reading a result
 

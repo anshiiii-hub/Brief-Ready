@@ -1,10 +1,10 @@
 # Verification report
 
-Updated 28 December 2026. Results below are from checks run against the integrated production build unless marked as a manual UI check.
+Updated 29 December 2026. Live provider checks were run on 28 December. The 29 December candidate passed the combined build and client walkthrough. Results below are from checks run against the integrated production build unless marked as a manual UI check.
 
 | Check | Result |
 |---|---|
-| Node test runner | 36 passed, 0 failed |
+| Node test runner | 39 passed, 0 failed |
 | Strict TypeScript check | Passed |
 | Next.js production build with webpack | Passed for the full application |
 | Manual local UI check | Review, evidence ledger, Scope Fork, Decision Gate, draft and clipboard copy worked on the local product |
