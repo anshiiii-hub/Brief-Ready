@@ -8,7 +8,9 @@
     "build": "next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test tests/*.test.ts"
+    "test": "node --import tsx --test tests/*.test.ts",
+    "format:check": "prettier --check app components lib tests/*.ts",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters"
   },
   "engines": {
     "node": ">=20.9"
@@ -26,6 +28,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "postcss": "^8.5.0",
+    "prettier": "3.9.9",
     "tailwindcss": "^4.1.0",
     "tsx": "^4.20.0",
     "typescript": "^5.9.0"

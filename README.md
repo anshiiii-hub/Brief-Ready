@@ -2,13 +2,13 @@
 
 [Try BriefReady](https://briefready-25th-hour.onrender.com) · [Submission PDF](docs/BriefReady_Round2_Submission.pdf) · [Deployment guide](docs/DEPLOYMENT.md) · [Release notes](docs/RELEASE_NOTES.md)
 
-Choose **AI** before reviewing to try live extraction. Local mode is the default and keeps requests off third-party AI services.
+Choose **AI** before reviewing to try live extraction. Local is the default. Both analysis and manual reply recognition run in the browser. Only AI mode sends the request to the app server for analysis.
 
 **Clarity before commitment.** BriefReady helps freelancers and small agencies turn unclear client requests into an evidence-backed scope review and an editable draft brief.
 
 ## Try the client workflow
 
-Compare the bakery preview options, then open the full review. Select **Client Q&A** and preview the questionnaire. Anyone with its link can read the title, questions and option labels. Check for sensitive information first. A client copies plain-text replies back to you through your own channel. Paste the response, verify the sender and record only answers that resolve the issue. Reopen unanswered decisions as needed.
+Compare the bakery preview options, then open the full review. Select **Client Q&A** and preview the questionnaire. Anyone with its link can read the title, questions and option details. Check for sensitive information first. A client copies plain-text replies back to you through your own channel. Paste the response, verify the sender and record only answers that resolve the issue. Reopen unanswered decisions as needed.
 
 Keep the original tab open. **Keep on refresh in this tab** opts into session storage for this review, including the request, answers and edits. Clear it with New review. Export before closing the tab. See the [two-minute demo](docs/DEMO_SCRIPT.md).
 
@@ -21,7 +21,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Local rules-based review works without an account or API key. Paste a client request or choose a sample, then select **Review brief**.
+Open http://localhost:3000. Local rules-based review works without an account or API key. Paste a client request or choose a sample, then select **Open full review**.
 
 ## Optional AI mode
 
@@ -38,10 +38,16 @@ Configure either provider or both, restart the app and select **AI**. Gemini run
 
 ## Product workflow
 
-- **Forensic ledger:** confirmed, unclear, missing, excluded and tentative items with source quotations and evidence checks.
-- **Scope Fork:** concrete options, dependencies and exclusions for consequential ambiguity. Choosing an option does not record client approval.
-- **Decision Gate:** prioritised P1, P2 and P3 questions and an editable message the user can copy.
-- **Project brief:** editable Markdown, deliverables checklist, clipboard copy, Markdown download and print-to-PDF.
+- **Evidence** — confirmed, unclear, missing, excluded and tentative items with source quotations and evidence checks.
+- **Scope options** — concrete options, dependencies and exclusions for consequential ambiguity. Choosing an option does not record client approval.
+- **Questions** — prioritised P1, P2 and P3 questions and an editable message the user can copy.
+- **Draft** — editable Markdown, deliverables checklist, clipboard copy, Markdown download and print-to-PDF.
+
+### Sharing and edits
+
+Choose **Client summary** for a shorter printable view without the original request or private draft edits. Review all fields before sharing. Use **Save version** to retain up to ten full draft snapshots in this review. Updating untouched sections preserves manually edited sections for comparison. Use **New review** to clear the current session.
+
+[Client summary example](docs/assets/client-summary.pdf) · [Verification record](docs/TEST_REPORT.md)
 
 ## Architecture
 
@@ -50,6 +56,8 @@ The request passes through input validation, structured extraction, exact quotat
 ## Checks
 
 ```bash
+npm run format:check
+npm run lint
 npm test
 npm run typecheck
 npm run build

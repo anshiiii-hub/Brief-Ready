@@ -1,16 +1,5 @@
-# Completed features and limitations
+# Round 2 feature status
 
-| Feature | Status |
-|---|---|
-| Intake, arbitrary requests, sample requests | Implemented |
-| Local rules-based review with adaptive checks | Implemented; English-centric |
-| Gemini and Groq structured extraction + independent critic | Verified both providers on Render with the sample bakery request |
-| Exact quotations, offsets, source highlighting | Implemented |
-| Scope Fork with option selection and recording | Implemented; free text stays human-review pending |
-| Prioritised Decision Gate and editable message | Implemented |
-| Editable ledger, checklist, copy, Markdown, print | Implemented |
-| Browser/mobile functionality | Smoke-tested on Chromium |
-| Live edit-drift, contradiction detector, specialised noun-drift critic | Planned Round 3 |
-| Public deployment, repository and official submission | Public app and integration branch verified. Official submission pending. |
+The [release notes](RELEASE_NOTES.md) list the implemented changes. The [verification record](TEST_REPORT.md) identifies which results came from the local production build, cloud providers and anonymous URL checks. The [demo](DEMO_SCRIPT.md) follows the bakery example. The [roadmap](ROUND3_ROADMAP.md) separates the next three commitments from completed work.
 
-Live preview, linked questionnaire, manual reply review and opt-in tab storage passed the two-browser-context walkthrough.
+The team leader submits once after confirming the public deployed build matches the released source and the Google Drive PDF is readable without login.
