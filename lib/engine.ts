@@ -56,7 +56,8 @@ export function localExtract(source:string):Extraction {
  }
  const positive=clauses.filter(c=>!c.endsWith("?")&&!injection.test(c)&&!neg.test(c)&&!vague[3].re.test(c));
  const ordering=positive.find(c=>order.test(c)&&!onlinePayment.test(c)&&!manualOrder.test(c));
- if(ordering&&!onlinePayment.test(clean)&&!manualOrder.test(clean)){const f=fork(ordering,"order");forks.push(f);push({title:"Ordering method",quote:ordering,kind:"unclear",category:"Functionality",reason:f.reason,question:f.question,priority:"P1"});}
+ const excludesPayment=clauses.some(c=>neg.test(c)&&/\bpayments?\b/i.test(c)&&!/\b(?:cash|offline|international|recurring|in-person) payments?\b/i.test(c));
+ if(ordering&&!excludesPayment&&!onlinePayment.test(clean)&&!manualOrder.test(clean)){const f=fork(ordering,"order");forks.push(f);push({title:"Ordering method",quote:ordering,kind:"unclear",category:"Functionality",reason:f.reason,question:f.question,priority:"P1"});}
  const bookingClause=positive.find(c=>booking.test(c));
  if(bookingClause&&!/\b(manual confirmation|automatic confirmation|real-time availability|live availability)\b/i.test(clean)){const f=fork(bookingClause,"booking");forks.push(f);push({title:"Booking workflow",quote:bookingClause,kind:"unclear",category:"Functionality",reason:f.reason,question:f.question,priority:"P1"});}
  if(!price.test(clean))addMissing(missing,"Budget / quotation boundaries","No concrete budget is stated.","What is the approximate budget or approved quotation range?","P1");
