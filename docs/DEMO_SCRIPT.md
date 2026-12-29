@@ -6,7 +6,7 @@ Open [BriefReady](https://briefready-25th-hour.onrender.com). The bakery request
 
 ## 20–40 seconds · Show evidence
 
-Choose Open full review. Inspect the order quote and the original highlight. Open Scope Fork to compare inclusions and dependencies. Selecting an option only proposes it.
+Choose Open full review. Inspect the order quote and the original highlight. Open Scope options to compare inclusions and dependencies. Selecting an option only proposes it.
 
 ## 40–85 seconds · Let the client decide
 
@@ -14,8 +14,8 @@ Enable Keep on refresh in this tab. Choose Client Q&A, then Preview form. Simula
 
 ## 85–105 seconds · Show what changed
 
-Open Decision Gate. The date has moved from the unanswered list to recorded replies. Open Draft brief to see the selected option and date, edit the text and download Markdown.
+Open Questions. The date has moved from the unanswered list to recorded replies. Open Draft and select Client summary. Show the selected option, dependencies and date. Return to Full draft to edit and download Markdown.
 
 ## 105–120 seconds · Invite an unseen brief
 
-Try a new, non-confidential request. Choose AI before reviewing. Show the actual provider and evidence count. If a provider is unavailable, explain the fallback shown. Avoid promising a fixed response time or model accuracy.
+Try a new, non-confidential request. Choose AI and then Run AI review. Show the actual provider and evidence count. If a provider is unavailable, explain the fallback shown. Avoid promising a fixed response time or model accuracy.

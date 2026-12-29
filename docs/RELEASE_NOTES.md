@@ -1,7 +1,10 @@
-# Round 2 release notes
+# Round 2 release candidate
 
-The integrated workspace combines source highlighting, review categories, scope options, recorded replies, priority questions and editable exports. It preserves unpunctuated lines, separates questions from commitments, labels the chosen alternative correctly and synchronizes checklist changes after edits. Both POST routes enforce streaming byte limits.
+- Fixed the strict fixture type, browser selectors, notification checks and integration branch CI trigger.
+- Kept Local review and manual option recording in the browser. Added cancellation while waiting for AI and checked per-client allowance before charging global AI capacity.
+- Separated ordering answers from unrelated questions on the same quote. Added guards for conditions, uncertain dates, business prices, mixed deliverables, conflicting exclusions and incomplete reviews.
+- Protected saved replies and drafts. Restored long local quotations after refresh and preserved malformed backups for recovery.
+- Added priority filtering, compact mobile intake, option details, custom client suggestions, quotation-only forms, and matching of remaining open answers.
+- Added full-draft snapshots, updates to untouched sections, a short client summary, formatted printing and a 50-case local regression benchmark.
 
-The public app passed Chromium desktop and mobile checks. Gemini 3.1 Flash Lite and GPT-OSS 120B on Groq each completed a live review on Render. A short Groq rate limit can trigger one retry. When verification is unavailable, affected claims need human review.
-
-Client Q&A adds a live comparison before analysis, a shareable questionnaire and reviewed reply import. Optional tab storage preserves work on refresh. The sender must verify who answered.
+See [verification](TEST_REPORT.md) for measured results. The scope of this release is a single-review workflow. Persistent accounts, authenticated approvals, semantic checking of every edit and conflict analysis across messages remain outside the release.
