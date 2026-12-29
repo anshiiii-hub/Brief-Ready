@@ -36,3 +36,14 @@ test("preserve the actual selected alternative in the ledger and export",()=>{
  assert.ok(entries.some(e=>e.id===f.id+"-B"));
  assert.match(buildBrief(r,entries,decisions,{},""),/confirmed — option B/);
 });
+
+test("book design does not imply a reservation flow",()=>{
+ assert.equal(reviewLocally("We need a book cover design.").forks.length,0);
+ assert.equal(reviewLocally("Customers can book a class.").forks.length,1);
+});
+test("unresolved budget and deadline stay outside commitments",()=>{
+ const result=reviewLocally("We need a website. Budget TBD. Deadline TBD.");
+ assert.deepEqual(result.entries.filter(e=>e.kind==="confirmed").map(e=>e.title),["We need a website"]);
+ assert.equal(result.entries.filter(e=>e.kind==="unclear"&&e.evidence?.quote.endsWith("TBD.")).length,2);
+ for(const topic of [/budget/i,/launch date/i])assert.ok(unanswered(result.entries).some(e=>topic.test(e.question!)));
+});
