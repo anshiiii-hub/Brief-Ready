@@ -2,11 +2,11 @@ name: Round 2 cloud checks
 on:
   workflow_dispatch:
   schedule:
-    # UTC on December 29 and 30. The routing step limits work to 2026.
-    - cron: '30 3,9 29,30 12 *'
-    - cron: '0 4,10 29,30 12 *'
-    - cron: '30 4,11 29,30 12 *'
-    - cron: '0 6,13 29,30 12 *'
+    # UTC on December 29. The routing step limits work to 2026.
+    - cron: '50 10 29 12 *'
+    - cron: '10 11 29 12 *'
+    - cron: '30 11 29 12 *'
+    - cron: '0 13 29 12 *'
 
 permissions:
   contents: read
