@@ -216,6 +216,9 @@ test("reject oversized UTF-8 bodies even without a content length", async () => 
 
 for (const scenario of [
   "Groq only",
+  "select Groq",
+  "select Gemini",
+  "Gemini recovers after 503",
   "Gemini quota",
   "critic outage",
   "both unavailable",
@@ -253,6 +256,15 @@ for (const scenario of [
         const host = new URL(url).hostname;
         calls.push(host);
         if (host === "generativelanguage.googleapis.com") {
+          if (scenario === "Gemini recovers after 503") {
+            if (calls.length === 1) return new Response("", { status: 503 });
+            const data = calls.length === 2 ? extraction : critic;
+            return Response.json({
+              candidates: [
+                { content: { parts: [{ text: JSON.stringify(data) }] } },
+              ],
+            });
+          }
           if (scenario === "critic outage" && calls.length === 1)
             return Response.json({
               candidates: [
@@ -272,24 +284,41 @@ for (const scenario of [
         });
       },
     );
-    const result = await aiReview(quote);
+    const provider =
+      scenario === "select Groq"
+        ? "groq"
+        : scenario === "select Gemini"
+          ? "gemini"
+          : undefined;
+    const input = request({ request: quote, mode: "ai", provider });
+    input.headers.set("x-real-ip", "provider-test-" + scenario);
+    const result = await (await reviewPost(input)).json();
     const primary = "generativelanguage.googleapis.com",
       backup = "api.groq.com";
     assert.deepEqual(
       calls,
-      scenario === "Groq only"
-        ? [backup, backup]
-        : scenario === "critic outage"
-          ? [primary, primary, backup]
-          : scenario === "both unavailable"
-            ? [primary, backup]
-            : [primary, backup, backup],
+      scenario === "Gemini recovers after 503"
+        ? [primary, primary, primary]
+        : scenario === "select Gemini"
+          ? [primary]
+          : scenario === "Groq only" || scenario === "select Groq"
+            ? [backup, backup]
+            : scenario === "critic outage"
+              ? [primary, primary, backup]
+              : scenario === "both unavailable"
+                ? [primary, backup]
+                : [primary, backup, backup],
     );
-    if (scenario === "both unavailable") assert.equal(result.mode, "local");
+    if (scenario === "both unavailable" || scenario === "select Gemini")
+      assert.equal(result.mode, "local");
     else {
       assert.equal(
         result.provider,
-        scenario === "critic outage" ? "Gemini + Groq" : "Groq",
+        scenario === "Gemini recovers after 503"
+          ? "Gemini"
+          : scenario === "critic outage"
+            ? "Gemini + Groq"
+            : "Groq",
       );
       assert.equal(result.checks.semantic, 1);
     }

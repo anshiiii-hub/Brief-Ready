@@ -8,6 +8,7 @@ export const inputSchema = z.object({
       "Enter a client request with at least 12 characters.",
     ),
   mode: z.enum(["local", "ai"]).default("local"),
+  provider: z.enum(["gemini", "groq"]).optional(),
 });
 export const prioritySchema = z.enum(["P1", "P2", "P3"]);
 export const candidateSchema = z.object({

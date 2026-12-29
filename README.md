@@ -1,31 +1,86 @@
+<div align="center">
+
 # BriefReady
 
-[Try BriefReady](https://briefready-25th-hour.onrender.com) · [Submission PDF](docs/BriefReady_Round2_Submission.pdf) · [Deployment guide](docs/DEPLOYMENT.md) · [Release notes](docs/RELEASE_NOTES.md)
+**From a client message to a project brief you can quote with confidence.**
 
-Choose **AI** before reviewing to try live extraction. Local is the default. Both analysis and manual reply recognition run in the browser. Only AI mode sends the request to the app server for analysis.
+[**Open the app**](https://briefready-25th-hour.onrender.com) · [**Follow the demo**](#try-it-in-two-minutes) · [**See the result**](#what-the-client-gets) · [**Run locally**](#run-locally)
 
-**Clarity before commitment.** BriefReady helps freelancers and small agencies turn unclear client requests into an evidence-backed scope review and an editable draft brief.
+[![BriefReady showing the original bakery request and two ways to take cake orders](docs/assets/workspace.png)](https://briefready-25th-hour.onrender.com)
 
-## Try the client workflow
+</div>
 
-Compare the bakery preview options, then open the full review. Select **Client Q&A** and preview the questionnaire. Anyone with its link can read the title, questions and option details. Check for sensitive information first. A client copies plain-text replies back to you through your own channel. Paste the response, verify the sender and record only answers that resolve the issue. Reopen unanswered decisions as needed.
+## What does “order cakes” mean?
 
-Keep the original tab open. **Keep on refresh in this tab** opts into session storage for this review, including the request, answers and edits. Clear it with New review. Export before closing the tab. See the [two-minute demo](docs/DEMO_SCRIPT.md).
+> I need a modern website for my bakery. People should be able to order cakes. Need it before wedding season.
 
-## The 25th Hour
+A freelancer could quote for a catalogue with a WhatsApp button. The bakery might expect a cart, card payments and an order dashboard. **The same sentence can change the whole estimate.**
 
-| Team member | Responsibility | Merged pull requests |
+BriefReady helps freelancers and small agencies make those choices explicit. It highlights the original wording, shows what each option includes, and turns open questions into a form the client can answer.
+
+| | WhatsApp enquiry | Full online checkout |
 | --- | --- | --- |
-| [Dhruv Aggarwal](https://github.com/dhruvaggarwal2810) | Product direction, integration and release | [Release checks](https://github.com/anshiiii-hub/Brief-Ready/pull/9) · [Deployment](https://github.com/anshiiii-hub/Brief-Ready/pull/12) |
-| [Anshita Dawar](https://github.com/anshiiii-hub) | Extraction, evidence verification and evaluation | [Scope checks](https://github.com/anshiiii-hub/Brief-Ready/pull/8) · [Drafting desk and evaluation](https://github.com/anshiiii-hub/Brief-Ready/pull/13) |
-| [Mridul Khanna](https://github.com/mridulkhanna2006pixel) | Backend, API reliability and testing | [Review API](https://github.com/anshiiii-hub/Brief-Ready/pull/1) · [Hosted checks](https://github.com/anshiiii-hub/Brief-Ready/pull/7) |
-| [Aryan Gupta](https://github.com/gupta-aryan05) | Frontend, mobile navigation and interaction design | [Mobile review and draft protection](https://github.com/anshiiii-hub/Brief-Ready/pull/6) |
+| Customer | Browses cakes and sends a message | Adds cakes to a cart and pays online |
+| Bakery | Confirms each order manually | Manages orders and payment history |
+| Still to decide | Who answers enquiries? | Which payment provider will you use? |
 
-The links show the pull requests opened by each account. Each pull request lists its commit authors separately.
+![Checkout preview showing the cart, payment integration and order history in scope, with delivery tracking excluded](docs/assets/checkout-impact.png)
+
+[Compare both options in detail](docs/assets/ordering-options.png)
+
+## Try it in two minutes
+
+Open [BriefReady](https://briefready-25th-hour.onrender.com) and select **Guide → Try bakery example**. Local mode runs in the browser without a login or API key.
+
+### Find the words behind a requirement
+
+In **Evidence**, select the quote next to **Launch timing**. “Before wedding season” tells you why timing matters. You still need an exact date.
+
+<p align="center">
+  <img src="docs/assets/source-evidence.png" alt="The original request with Need it before wedding season highlighted and a note asking for a precise date" width="307">
+</p>
+
+### Ask the client to choose
+
+In **Scope options**, compare the two approaches. Selecting an option marks it as proposed. Open **Client Q&A → Preview form** and try answering as the bakery owner.
+
+<p align="center">
+  <img src="docs/assets/client-reply.png" alt="Mobile questionnaire with full online checkout selected and a launch date of 15 May" width="375">
+</p>
+
+Choose **Full online checkout**, enter **Launch by 15 May, fixed**, then select **Copy answers**. Back in the original tab, paste the reply into **Returned answers**. Choose **Check answers**, verify the sender and record the two responses.
+
+### What the client gets
+
+Open **Draft → Client summary**. The date and checkout choice now appear in the brief. Delivery tracking remains outside scope unless agreed separately. **Three questions still block the quote** — budget, first-release deliverables and fulfilment.
+
+![Client summary showing the confirmed launch date, checkout scope, delivery tracking exclusion and remaining questions](docs/assets/checkout-summary.png)
+
+[**Download the sample summary**](docs/assets/checkout-summary.pdf) · [**See a full brief**](docs/assets/exported-brief.pdf) · [**Read the demo script**](docs/DEMO_SCRIPT.md)
+
+<details>
+<summary>See the five-step guide</summary>
+
+![The first step of the interactive guide, including the bakery shortcut](docs/assets/guide.png)
+
+</details>
+
+> **Sharing and storage**
+>
+> Anyone with the questionnaire link can read its title, questions and options. Verify the sender before accepting answers. Keep the original tab open, or enable **Keep on refresh in this tab**. Export before closing it.
+
+## How BriefReady handles evidence
+
+| Mode | What happens to the request | What to check |
+| --- | --- | --- |
+| Local | English-language rules run in the browser. | Review ambiguous wording and missing information. |
+| AI | The server sends the request to Gemini or Groq for extraction and a separate verification pass. | Check the provider label, source quotes and claims flagged for review. |
+
+A quote can be word-for-word accurate while a claim goes beyond what the client said. BriefReady checks the quote against the original text and downgrades unsupported AI claims for human review. If the providers are unavailable, local review remains available.
 
 ## Run locally
 
-Requirements: Node.js 20.9+ and npm.
+Use Node.js 20.9 or newer and npm.
 
 ```bash
 npm ci
@@ -36,7 +91,7 @@ Open http://localhost:3000. Local rules-based review works without an account or
 
 ## Optional AI mode
 
-Copy `.env.example` to `.env.local` and set server-side values:
+Copy `.env.example` to `.env.local` and set the server-side values.
 
 ```dotenv
 GEMINI_API_KEY=your_actual_key
@@ -47,24 +102,36 @@ GROQ_MODEL=openai/gpt-oss-120b
 
 Configure either provider or both, restart the app and select **AI**. Gemini runs first when configured. On a quota or network error, Groq can receive the request for extraction or verification. If extraction fails, the app uses local rules. If verification fails, claims require human review. Never commit `.env.local` or API keys.
 
-## Product workflow
+## Editing and export
 
-- **Evidence** — confirmed, unclear, missing, excluded and tentative items with source quotations and evidence checks.
-- **Scope options** — concrete options, dependencies and exclusions for consequential ambiguity. Choosing an option does not record client approval.
-- **Questions** — prioritised P1, P2 and P3 questions and an editable message the user can copy.
-- **Draft** — editable Markdown, deliverables checklist, clipboard copy, Markdown download and print-to-PDF.
+Save up to ten draft versions in a review. When a client replies, update untouched sections while preserving manual edits. The client summary uses the decision record and omits the original request and private draft prose. Review it before sharing.
 
-### Sharing and edits
+## How the pieces fit together
 
-Choose **Client summary** for a shorter printable view without the original request or private draft edits. Review all fields before sharing. Use **Save version** to retain up to ten full draft snapshots in this review. Updating untouched sections preserves manually edited sections for comparison. Use **New review** to clear the current session.
+```mermaid
+flowchart LR
+    A[Client message] --> B{Review mode}
+    B -->|Local| C[Browser rules]
+    B -->|AI| D[Server extraction]
+    D --> E[Semantic verification]
+    C --> F[Source checks]
+    E --> F
+    F --> G[Evidence and questions]
+    G --> H[Reviewed replies]
+    H --> I[Draft and export]
+```
 
-[Client summary example](docs/assets/client-summary.pdf) · [Verification record](docs/TEST_REPORT.md)
+**Next.js · React · TypeScript · Zod · Gemini · Groq · Playwright**
 
-## Architecture
+
 
 The request passes through input validation, structured extraction, exact quotation validation, conservative semantic checks, scope alternatives and brief composition. API routes and the analysis engine live in `app/api/` and `lib/`; the interactive workspace is in `components/workspace.tsx`.
 
-## Checks
+## Verification
+
+The release passed **116 automated tests**, including 50 targeted local scenarios, plus desktop and mobile browser checks. [CI run](https://github.com/anshiiii-hub/Brief-Ready/actions/runs/52553942710) · [Test report](docs/TEST_REPORT.md)
+
+Run the checks locally.
 
 ```bash
 npm run format:check
@@ -78,8 +145,21 @@ The test suite covers API validation, local analysis, evidence handling, unsuppo
 
 Run the opt-in live check with `BRIEFREADY_URL=https://briefready-25th-hour.onrender.com python3 tests/live-ai.py`. This sends the bakery example and consumes provider quota.
 
-## Limitations
+To verify one provider independently, set `REVIEW_PROVIDER=gemini` or `REVIEW_PROVIDER=groq` for the same command. The browser test sends the optional `provider` field to the review API and checks the returned provider, evidence, semantic verdicts and edited download. This single request uses only the selected provider and falls back to local review if it fails. Ordinary requests use automatic routing.
 
-Local analysis uses English-centric rules and is not a substitute for professional judgement or a client agreement. Both providers have passed live API checks. Provider quotas and outages can still interrupt verification. Drafts are in-session only; there are no accounts or permanent client records. The integration branch deploys automatically to Render.
+## What to check before sharing
 
-See `docs/ARCHITECTURE.md`, `docs/TEST_REPORT.md` and `docs/ROUND3_ROADMAP.md` for implementation details, current verification, and planned work.
+Local analysis works best in English. Review the draft with your client before treating it as an agreement. Both providers have passed live API checks. Provider quotas and outages can still interrupt verification. Drafts are in-session only; there are no accounts or permanent client records. The integration branch deploys automatically to Render.
+
+[Architecture](docs/ARCHITECTURE.md) · [Deployment](docs/DEPLOYMENT.md) · [Release notes](docs/RELEASE_NOTES.md) · [Round 3 roadmap](docs/ROUND3_ROADMAP.md)
+
+## The 25th Hour
+
+| Team member | Responsibility | Merged pull requests |
+| --- | --- | --- |
+| [Dhruv Aggarwal](https://github.com/dhruvaggarwal2810) | Product direction, integration and release | [Release checks](https://github.com/anshiiii-hub/Brief-Ready/pull/9) · [Deployment](https://github.com/anshiiii-hub/Brief-Ready/pull/12) |
+| [Anshita Dawar](https://github.com/anshiiii-hub) | Extraction, evidence verification and evaluation | [Scope checks](https://github.com/anshiiii-hub/Brief-Ready/pull/8) · [Drafting desk and evaluation](https://github.com/anshiiii-hub/Brief-Ready/pull/13) |
+| [Mridul Khanna](https://github.com/mridulkhanna2006pixel) | Backend, API reliability and testing | [Review API](https://github.com/anshiiii-hub/Brief-Ready/pull/1) · [Hosted checks](https://github.com/anshiiii-hub/Brief-Ready/pull/7) |
+| [Aryan Gupta](https://github.com/gupta-aryan05) | Frontend, mobile navigation and interaction design | [Mobile review and draft protection](https://github.com/anshiiii-hub/Brief-Ready/pull/6) |
+
+[Round 2 submission](docs/BriefReady_Round2_Submission.pdf) · [Round 3 plans](docs/ROUND3_ROADMAP.md)

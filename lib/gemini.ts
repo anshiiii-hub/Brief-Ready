@@ -75,7 +75,14 @@ async function groq(
   return parseJsonPayload(content);
 }
 
-async function gemini(prompt: string, signal: AbortSignal): Promise<unknown> {
+async function gemini(
+  prompt: string,
+  deadline: number,
+  retry = true,
+): Promise<unknown> {
+  const remaining = deadline - Date.now();
+  if (remaining <= 0) throw new Error("Deadline exceeded");
+  const signal = AbortSignal.timeout(Math.min(18000, remaining));
   const key = process.env.GEMINI_API_KEY?.trim();
   if (!key) throw new Error("Missing Gemini key");
   const response = await fetch(
@@ -99,6 +106,10 @@ async function gemini(prompt: string, signal: AbortSignal): Promise<unknown> {
   );
   if (!response.ok) {
     await response.body?.cancel();
+    if (response.status === 503 && retry && deadline - Date.now() > 9000) {
+      await new Promise((resolve) => setTimeout(resolve, 750));
+      return gemini(prompt, deadline, false);
+    }
     throw new Error("Gemini returned status " + response.status);
   }
   const data = await response.json();
@@ -109,7 +120,10 @@ async function gemini(prompt: string, signal: AbortSignal): Promise<unknown> {
   if (!value) throw new Error("Gemini returned no content.");
   return parseJsonPayload(value);
 }
-export async function aiReview(request: string): Promise<Review> {
+export async function aiReview(
+  request: string,
+  provider?: "gemini" | "groq",
+): Promise<Review> {
   if (!hasKey())
     return reviewLocally(
       request,
@@ -118,7 +132,8 @@ export async function aiReview(request: string): Promise<Review> {
   // Keep failover scoped to this review and leave time for a local response.
   const deadline = Date.now() + 50000;
   const providers = new Set<string>();
-  let useGemini = Boolean(process.env.GEMINI_API_KEY?.trim());
+  let useGemini =
+    provider !== "groq" && Boolean(process.env.GEMINI_API_KEY?.trim());
   async function generate(
     prompt: string,
   ): Promise<{ data: unknown; provider: string }> {
@@ -126,16 +141,17 @@ export async function aiReview(request: string): Promise<Review> {
     if (remaining <= 0) throw new Error("Deadline exceeded");
     if (useGemini) {
       try {
-        const data = await gemini(
-          prompt,
-          AbortSignal.timeout(Math.min(14000, remaining)),
-        );
+        const data = await gemini(prompt, deadline);
         return { data, provider: "Gemini" };
       } catch {
         useGemini = false;
       }
     }
-    if (!process.env.GROQ_API_KEY?.trim() || Date.now() >= deadline)
+    if (
+      provider === "gemini" ||
+      !process.env.GROQ_API_KEY?.trim() ||
+      Date.now() >= deadline
+    )
       throw new Error("No available provider");
     const data = await groq(prompt, deadline);
     return { data, provider: "Groq" };

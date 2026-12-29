@@ -100,7 +100,57 @@ export default function Workspace() {
   const [questionOverride, setQuestionOverride] = useState<string | null>(null);
   const [toast, setToast] = useState("");
   const [mobileSource, setMobileSource] = useState(false);
-  const [showHelp, setShowHelp] = useState(false);
+  const guide = useRef<HTMLDialogElement>(null);
+  const [step, setStep] = useState(0);
+  const guideSteps = [
+    {
+      title: "Start with a client request",
+      body: "Try the bakery example or paste a message. Choose Local to keep the text in your browser. AI can send it to Gemini or Groq.",
+      example:
+        "“People should be able to order cakes.” What does ordering mean here?",
+    },
+    {
+      title: "Check the evidence",
+      body: "Select a quotation to highlight its source. Check what the client explicitly asked for and what still needs clarification.",
+      example:
+        "“Before wedding season” gives you a timing constraint. Ask for a calendar date before promising delivery.",
+    },
+    {
+      title: "Compare the scope options",
+      body: "Compare what each option includes and excludes. Selecting an option proposes it. Enter the client’s actual reply and choose Record response.",
+      example:
+        "A WhatsApp enquiry needs manual follow-up. Full checkout adds a cart, payment integration and order management.",
+    },
+    {
+      title: "Ask the client",
+      body: "Open Client Q&A and preview the form. Anyone with the link can read it. Keep the review open, paste the returned answers and choose Check answers. Verify the sender before recording selected replies.",
+      example:
+        "Ask for a launch date and whether customers need pickup, delivery or both.",
+    },
+    {
+      title: "Edit and export your draft",
+      body: "Check the deliverables and edit the draft. Use Client summary for a shorter version. Download Markdown or print to PDF before closing the tab.",
+      example:
+        "Keep on refresh preserves this review in the same tab. Export a copy for your records.",
+    },
+  ];
+  const currentStep = guideSteps[step];
+  const canTrySample =
+    !review && !loading && mode === "local" && request === examples[0].request;
+  const destination = tabs[step - 1];
+  function openGuideStep() {
+    guide.current?.close();
+    if (canTrySample) {
+      analyze();
+      return;
+    }
+    if (!review || !destination) {
+      document.getElementById("request")?.focus();
+      return;
+    }
+    go(destination.id);
+    tabRefs.current[destination.id]?.focus();
+  }
   const [keep, setKeep] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [confirmState, setConfirmState] = useState<ConfirmState>(null);
@@ -587,8 +637,11 @@ export default function Workspace() {
             type="button"
             aria-label="Guide"
             className="ghost help-btn"
-            aria-expanded={showHelp}
-            onClick={() => setShowHelp((v) => !v)}
+            aria-haspopup="dialog"
+            onClick={() => {
+              setStep(review ? tabs.findIndex((t) => t.id === tab) + 1 : 0);
+              guide.current?.showModal();
+            }}
           >
             <BookOpen size={15} /> <span>Guide</span>
           </button>
@@ -602,30 +655,72 @@ export default function Workspace() {
           </button>
         </div>
       </header>
-      {showHelp && (
-        <div className="guide">
-          <div>
-            <strong>How it works</strong>
-            <p>
-              Paste a client request. Review exact source evidence, compare
-              unresolved scope options, and edit or copy a draft. Rule-based
-              mode works without an API key. Use Client Q&amp;A to share open
-              questions and check returned answers. Enable Keep on refresh to
-              retain your work in this tab. AI mode can send your request to
-              Google Gemini and Groq. Choose Local to keep it off external AI
-              services.
-            </p>
-          </div>
+      <dialog
+        ref={guide}
+        className="handoff-dialog guide"
+        aria-labelledby="guide-title"
+      >
+        <div className="guide-head">
+          <span className="kicker">
+            BriefReady guide · {step + 1} of {guideSteps.length}
+          </span>
           <button
             type="button"
-            aria-label="Close guide"
             className="iconBtn"
-            onClick={() => setShowHelp(false)}
+            aria-label="Close guide"
+            onClick={() => guide.current?.close()}
           >
             <X size={18} />
           </button>
         </div>
-      )}
+        <div className="guide-progress" aria-hidden="true">
+          {guideSteps.map((item, i) => (
+            <span key={item.title} className={i <= step ? "filled" : ""} />
+          ))}
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="guide-title">{currentStep.title}</h2>
+          <p>{currentStep.body}</p>
+          <p className="guide-example">{currentStep.example}</p>
+        </div>
+        <div className="guide-actions">
+          <button
+            type="button"
+            className="secondary"
+            disabled={step === 0}
+            onClick={() => setStep(step - 1)}
+          >
+            Back
+          </button>
+          <button
+            type="button"
+            className="primary"
+            onClick={() =>
+              step === guideSteps.length - 1
+                ? openGuideStep()
+                : setStep(step + 1)
+            }
+          >
+            {step === guideSteps.length - 1
+              ? review
+                ? "Open Draft"
+                : canTrySample
+                  ? "Try bakery example"
+                  : "Go to client request"
+              : "Next"}
+            <ArrowRight size={16} />
+          </button>
+        </div>
+        {step < guideSteps.length - 1 && (
+          <button type="button" className="link-button" onClick={openGuideStep}>
+            {review && destination
+              ? "Open " + destination.label
+              : canTrySample
+                ? "Try bakery example"
+                : "Go to client request"}
+          </button>
+        )}
+      </dialog>
       <section className="masthead">
         <div>
           <div className="eyebrow">
