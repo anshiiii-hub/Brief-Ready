@@ -103,6 +103,7 @@ export function ClientForm({ data }: { data: Questionnaire }) {
               </button>
               {other[q.id] && (
                 <textarea
+                  autoFocus
                   aria-label="Describe another option"
                   maxLength={1980}
                   value={
