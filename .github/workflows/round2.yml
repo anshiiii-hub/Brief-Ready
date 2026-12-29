@@ -1,0 +1,40 @@
+name: Round 2 cloud checks
+on:
+  workflow_dispatch:
+  schedule:
+    # UTC on December 29. The routing step limits work to 2026.
+    - cron: '50 10 29 12 *'
+    - cron: '10 11 29 12 *'
+    - cron: '30 11 29 12 *'
+    - cron: '0 13 29 12 *'
+
+permissions:
+  contents: read
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      targets: ${{ steps.routes.outputs.targets }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: routes
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/round2.py
+
+  check:
+    needs: select
+    if: needs.select.outputs.targets != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.select.outputs.targets) }}
+    name: ${{ matrix.target.owner }} / ${{ matrix.target.branch }}
+    uses: ./.github/workflows/ci.yml
+    with:
+      revision: ${{ matrix.target.sha }}

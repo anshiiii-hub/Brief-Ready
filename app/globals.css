@@ -91,3 +91,18 @@
  .masthead{padding-block:18px}
  .client-page textarea,.handoff-dialog textarea,.draft-editor{font-size:16px}
 }
+
+.proof-dialog{overflow-wrap:anywhere}
+.proof-dialog .source-quote{max-height:38dvh}
+.proof-dialog .primary{width:100%}
+@media screen and (max-width:800px){
+ .results{overflow:clip}
+ .results .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:sticky;top:0;z-index:5;background:var(--white);padding:0;gap:0}
+ .results .tab{min-width:0;min-height:60px;white-space:normal;flex-direction:column;gap:4px;justify-content:center;align-items:center;text-align:center;line-height:1.15;font-size:11px;padding:6px 2px}
+ .results .tab.active{background:#edf5e3}
+ .results .tab .count-pill{display:none}
+ .results .tab:focus-visible{outline-offset:-3px}
+ .results :is(button,input,textarea){scroll-margin-top:74px}
+ .results .quote-pill{min-height:44px}
+ .results .entry-title .iconBtn{min-width:36px;min-height:36px}
+}
