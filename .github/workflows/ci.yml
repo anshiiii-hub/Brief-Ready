@@ -7,9 +7,9 @@ on:
         type: string
         required: true
   push:
-    branches: [main, develop]
+    branches: [main, develop, integration/round2]
   pull_request:
-    branches: [main, develop]
+    branches: [main, develop, integration/round2]
 
 permissions:
   contents: read
@@ -29,6 +29,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
       - run: npm test
       - run: npm run typecheck
       - run: npm run build

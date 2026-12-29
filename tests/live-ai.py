@@ -18,7 +18,7 @@ with sync_playwright() as pw:
         lambda r: r.url == base + "/api/review" and r.request.method == "POST",
         timeout=65000,
     ) as response:
-        page.get_by_role("button", name="Review brief").first.click()
+        page.get_by_role("button", name="Run AI review").first.click()
     assert response.value.ok, response.value.status
     review = response.value.json()
     assert review["mode"] == "ai", "Local fallback returned"
@@ -39,7 +39,7 @@ with sync_playwright() as pw:
     expect(page.locator(".mode-strip")).to_contain_text(provider)
     page.locator(".quote-pill").first.click()
     expect(page.locator("#source-proof .source-quote mark")).to_be_visible()
-    page.get_by_role("button", name="Draft brief").first.click()
+    page.locator(".tabs button").last.click()
     assert source in page.get_by_label("Editable project brief").input_value()
     editor = page.get_by_label("Editable project brief")
     editor.fill(editor.input_value() + "\nReviewed for launch.")
