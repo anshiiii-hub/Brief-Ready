@@ -206,22 +206,6 @@ small {
   background: transparent;
   border-color: #3a3732;
 }
-.guide {
-  margin: 12px max(28px, 4vw) 0;
-  padding: 16px 18px;
-  background: var(--white);
-  border: 1px solid #c9d5ea;
-  border-left: 4px solid var(--accent);
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 14px #1a18160a;
-}
-.guide p {
-  margin-top: 5px;
-  color: var(--muted);
-}
 .masthead {
   padding: 24px max(28px, 4vw) 20px;
   display: flex;
@@ -1946,9 +1930,6 @@ dialog::backdrop {
   .mode-strip {
     flex-wrap: wrap;
   }
-  .topbar .help-btn span {
-    display: none;
-  }
   .topbar .help-btn {
     padding: 8px 9px;
   }
@@ -2345,4 +2326,43 @@ summary {
   .mobile-samples {
     display: none;
   }
+}
+
+.guide-head,
+.guide-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.guide-progress {
+  display: flex;
+  gap: 5px;
+  margin: 16px 0 22px;
+}
+.guide-progress span {
+  height: 4px;
+  flex: 1;
+  background: var(--line);
+  border-radius: 4px;
+}
+.guide-progress .filled {
+  background: var(--accent);
+}
+.guide h2 {
+  font-size: clamp(21px, 5vw, 26px);
+  line-height: 1.2;
+}
+.guide .guide-example {
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+.guide-actions {
+  margin-top: 20px;
+}
+.guide .link-button {
+  margin-top: 14px;
+  min-height: 36px;
 }
