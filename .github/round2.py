@@ -5,17 +5,17 @@ import os
 import subprocess
 
 ROUTES = {
-    "30 3,9 29,30 12 *": ("Anshita", "feat/evidence-evaluation"),
-    "0 4,10 29,30 12 *": ("Mridul", "feat/api-reliability"),
-    "30 4,11 29,30 12 *": ("Aryan", "feat/mobile-review-navigation"),
-    "0 6,13 29,30 12 *": ("Dhruv", "release/round2-review"),
+    "50 10 29 12 *": ("Anshita", "feat/evidence-evaluation"),
+    "10 11 29 12 *": ("Mridul", "feat/api-reliability"),
+    "30 11 29 12 *": ("Aryan", "feat/mobile-review-navigation"),
+    "0 13 29 12 *": ("Dhruv", "release/round2-review"),
 }
 
 
 def select(schedule, now, refs):
-    if schedule and not ("2026-12-29" <= now.date().isoformat() <= "2026-12-30"):
+    if schedule and now.date().isoformat() != "2026-12-29":
         return []
-    if schedule and now.isoformat()[:16] >= "2026-12-30T20:00":
+    if schedule and now.isoformat()[:16] >= "2026-12-29T20:00":
         return []
     targets = []
     for owner, intended in ([ROUTES[schedule]] if schedule else ROUTES.values()):
