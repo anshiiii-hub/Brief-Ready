@@ -25,9 +25,12 @@ export function ScopePreview({
     () => (request.trim().length >= 12 ? reviewLocally(request) : null),
     [request],
   );
-  const [choice, setChoice] = useState(0);
+  const [choice, setChoice] = useState<string>();
   const fork = preview?.forks[0];
-  const safeChoice = fork ? Math.min(choice, fork.options.length - 1) : 0;
+  const safeChoice = Math.max(
+    0,
+    fork?.options.findIndex((option) => option.title === choice) ?? 0,
+  );
   const selected = fork?.options[safeChoice];
   const open = preview ? unanswered(preview.entries) : [];
   const first = preview?.entries.find(
@@ -82,7 +85,7 @@ export function ScopePreview({
                     <button
                       key={o.title}
                       aria-pressed={selected === o}
-                      onClick={() => setChoice(i)}
+                      onClick={() => setChoice(o.title)}
                     >
                       <span>
                         <b>{String.fromCharCode(65 + i)}</b> {o.complexity}{" "}
