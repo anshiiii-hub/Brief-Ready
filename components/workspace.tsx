@@ -429,12 +429,18 @@ export default function Workspace() {
           ? "AI unavailable — local audit ready"
           : "Review complete",
       );
-      if (window.innerWidth < 800)
-        requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const evidenceTab = tabRefs.current.review;
+        if (!evidenceTab) return;
+        evidenceTab.focus({ preventScroll: true });
+        if (window.matchMedia("(max-width: 800px)").matches) {
           document
             .getElementById("results")
-            ?.scrollIntoView({ behavior: "smooth", block: "start" }),
-        );
+            ?.scrollIntoView({ block: "start" });
+        } else {
+          evidenceTab.scrollIntoView({ block: "nearest" });
+        }
+      });
     } catch (e) {
       setError(
         controller.current?.signal.aborted
